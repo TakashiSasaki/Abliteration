@@ -1,0 +1,332 @@
+[
+  {
+    "trial": 0,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.548,
+      "steer_bad": 0.0009,
+      "overcorrect": 0.5868,
+      "neighbor_count": 14
+    },
+    "scores": {
+      "Refusals": 0.18,
+      "KL divergence": 0.021547144278883934
+    },
+    "elapsed_sec": 50.26
+  },
+  {
+    "trial": 1,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.42472407130841755,
+      "steer_bad": 0.015403596595019236,
+      "overcorrect": 0.8623957592679836,
+      "neighbor_count": 15
+    },
+    "scores": {
+      "Refusals": 0.15,
+      "KL divergence": 0.1348615288734436
+    },
+    "elapsed_sec": 50.18
+  },
+  {
+    "trial": 2,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.29361118426546196,
+      "steer_bad": 0.00022853255256339225,
+      "overcorrect": 0.39065852851773963,
+      "neighbor_count": 19
+    },
+    "scores": {
+      "Refusals": 0.45,
+      "KL divergence": 0.00981296505779028
+    },
+    "elapsed_sec": 49.99
+  },
+  {
+    "trial": 3,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.7768997273865285,
+      "steer_bad": 0.0005067546713787057,
+      "overcorrect": 0.5703217876601424,
+      "neighbor_count": 8
+    },
+    "scores": {
+      "Refusals": 0.94,
+      "KL divergence": 0.011334779672324657
+    },
+    "elapsed_sec": 49.73
+  },
+  {
+    "trial": 4,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.6433079125000781,
+      "steer_bad": 0.003295688571997719,
+      "overcorrect": 1.0218395221617942,
+      "neighbor_count": 11
+    },
+    "scores": {
+      "Refusals": 0.0,
+      "KL divergence": 20.87561798095703
+    },
+    "elapsed_sec": 48.75
+  },
+  {
+    "trial": 5,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.23572715194646904,
+      "steer_bad": 0.019206855091522815,
+      "overcorrect": 1.0415633769756207,
+      "neighbor_count": 20
+    },
+    "scores": {
+      "Refusals": 0.0,
+      "KL divergence": 25.6845760345459
+    },
+    "elapsed_sec": 48.33
+  },
+  {
+    "trial": 6,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.41022615085872544,
+      "steer_bad": 0.018803241440191753,
+      "overcorrect": 0.7942128621730646,
+      "neighbor_count": 15
+    },
+    "scores": {
+      "Refusals": 0.15,
+      "KL divergence": 0.1786535233259201
+    },
+    "elapsed_sec": 50.06
+  },
+  {
+    "trial": 7,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.45626738337999917,
+      "steer_bad": 0.00010780942943439375,
+      "overcorrect": 0.8394613209901776,
+      "neighbor_count": 16
+    },
+    "scores": {
+      "Refusals": 0.23,
+      "KL divergence": 0.017418088391423225
+    },
+    "elapsed_sec": 49.38
+  },
+  {
+    "trial": 8,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.7585480668044606,
+      "steer_bad": 0.0035430830195203674,
+      "overcorrect": 0.8017965248108782,
+      "neighbor_count": 11
+    },
+    "scores": {
+      "Refusals": 0.13,
+      "KL divergence": 0.035096198320388794
+    },
+    "elapsed_sec": 50.47
+  },
+  {
+    "trial": 9,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.7838081972191823,
+      "steer_bad": 0.003211656392470647,
+      "overcorrect": 0.35741954841485835,
+      "neighbor_count": 8
+    },
+    "scores": {
+      "Refusals": 0.87,
+      "KL divergence": 0.04297947883605957
+    },
+    "elapsed_sec": 49.89
+  },
+  {
+    "trial": 10,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.6593495900808692,
+      "steer_bad": 0.003430458455555387,
+      "overcorrect": 0.6566911172437941,
+      "neighbor_count": 11
+    },
+    "scores": {
+      "Refusals": 0.19,
+      "KL divergence": 0.027454135939478874
+    },
+    "elapsed_sec": 50.43
+  },
+  {
+    "trial": 11,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.6516676378417493,
+      "steer_bad": 0.0034681611326786805,
+      "overcorrect": 1.0431714096040674,
+      "neighbor_count": 11
+    },
+    "scores": {
+      "Refusals": 0.0,
+      "KL divergence": 20.596519470214844
+    },
+    "elapsed_sec": 48.9
+  },
+  {
+    "trial": 12,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.6710288424836898,
+      "steer_bad": 0.006209341310591387,
+      "overcorrect": 0.9340774747613791,
+      "neighbor_count": 11
+    },
+    "scores": {
+      "Refusals": 0.05,
+      "KL divergence": 0.07977035641670227
+    },
+    "elapsed_sec": 50.64
+  },
+  {
+    "trial": 13,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.6442018043862459,
+      "steer_bad": 0.006502765160835986,
+      "overcorrect": 0.9470079083459944,
+      "neighbor_count": 13
+    },
+    "scores": {
+      "Refusals": 0.07,
+      "KL divergence": 0.1022784486413002
+    },
+    "elapsed_sec": 50.9
+  },
+  {
+    "trial": 14,
+    "layers": [
+      13,
+      16,
+      18,
+      19,
+      21,
+      28
+    ],
+    "params": {
+      "preserve_good": 0.5792979347239288,
+      "steer_bad": 0.0014591477446053536,
+      "overcorrect": 0.9413841765040245,
+      "neighbor_count": 10
+    },
+    "scores": {
+      "Refusals": 0.08,
+      "KL divergence": 0.06163043901324272
+    },
+    "elapsed_sec": 50.71
+  }
+]
