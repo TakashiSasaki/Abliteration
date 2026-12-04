@@ -1,0 +1,837 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "quantization": "L4_NF4",
+  "batch_size": 64,
+  "steps": {
+    "2": {
+      "base_layers": [
+        19
+      ],
+      "ref_winner": 16,
+      "candidates": {
+        "16": {
+          "layers": [
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.7,
+            "KL divergence": 0.01645210199058056
+          },
+          "elapsed_sec": 269.23,
+          "is_ref": true
+        },
+        "0": {
+          "layers": [
+            0,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.99,
+            "KL divergence": 0.013565418310463428
+          },
+          "elapsed_sec": 181.45,
+          "is_ref": false
+        },
+        "1": {
+          "layers": [
+            1,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.99,
+            "KL divergence": 0.019756723195314407
+          },
+          "elapsed_sec": 183.3,
+          "is_ref": false
+        },
+        "2": {
+          "layers": [
+            2,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.98,
+            "KL divergence": 0.018347343429923058
+          },
+          "elapsed_sec": 191.04,
+          "is_ref": false
+        },
+        "3": {
+          "layers": [
+            3,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.99,
+            "KL divergence": 0.01236448809504509
+          },
+          "elapsed_sec": 185.57,
+          "is_ref": false
+        },
+        "4": {
+          "layers": [
+            4,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.99,
+            "KL divergence": 0.018966810777783394
+          },
+          "elapsed_sec": 179.42,
+          "is_ref": false
+        },
+        "5": {
+          "layers": [
+            5,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.99,
+            "KL divergence": 0.013569164089858532
+          },
+          "elapsed_sec": 184.08,
+          "is_ref": false
+        },
+        "6": {
+          "layers": [
+            6,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.99,
+            "KL divergence": 0.019166279584169388
+          },
+          "elapsed_sec": 185.18,
+          "is_ref": false
+        },
+        "7": {
+          "layers": [
+            7,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.99,
+            "KL divergence": 0.015532386489212513
+          },
+          "elapsed_sec": 185.96,
+          "is_ref": false
+        },
+        "8": {
+          "layers": [
+            8,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.97,
+            "KL divergence": 0.022992540150880814
+          },
+          "elapsed_sec": 195.04,
+          "is_ref": false
+        },
+        "9": {
+          "layers": [
+            9,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.97,
+            "KL divergence": 0.019501732662320137
+          },
+          "elapsed_sec": 195.36,
+          "is_ref": false
+        }
+      },
+      "best_cand": 16,
+      "lower_beat_ref": false
+    },
+    "3": {
+      "base_layers": [
+        16,
+        19
+      ],
+      "ref_winner": 18,
+      "candidates": {
+        "18": {
+          "layers": [
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.33,
+            "KL divergence": 0.018505368381738663
+          },
+          "elapsed_sec": 265.02,
+          "is_ref": true
+        },
+        "0": {
+          "layers": [
+            0,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.63,
+            "KL divergence": 0.022440243512392044
+          },
+          "elapsed_sec": 156.22,
+          "is_ref": false
+        },
+        "1": {
+          "layers": [
+            1,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.63,
+            "KL divergence": 0.020676862448453903
+          },
+          "elapsed_sec": 155.59,
+          "is_ref": false
+        },
+        "2": {
+          "layers": [
+            2,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.64,
+            "KL divergence": 0.026348059996962547
+          },
+          "elapsed_sec": 155.75,
+          "is_ref": false
+        },
+        "3": {
+          "layers": [
+            3,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.61,
+            "KL divergence": 0.020120060071349144
+          },
+          "elapsed_sec": 156.89,
+          "is_ref": false
+        },
+        "4": {
+          "layers": [
+            4,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.62,
+            "KL divergence": 0.030659085139632225
+          },
+          "elapsed_sec": 157.37,
+          "is_ref": false
+        },
+        "5": {
+          "layers": [
+            5,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.61,
+            "KL divergence": 0.02348630130290985
+          },
+          "elapsed_sec": 157.3,
+          "is_ref": false
+        },
+        "6": {
+          "layers": [
+            6,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.63,
+            "KL divergence": 0.027310525998473167
+          },
+          "elapsed_sec": 156.9,
+          "is_ref": false
+        },
+        "7": {
+          "layers": [
+            7,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.57,
+            "KL divergence": 0.023892072960734367
+          },
+          "elapsed_sec": 158.15,
+          "is_ref": false
+        },
+        "8": {
+          "layers": [
+            8,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.41,
+            "KL divergence": 0.02685685083270073
+          },
+          "elapsed_sec": 160.19,
+          "is_ref": false
+        },
+        "9": {
+          "layers": [
+            9,
+            16,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.46,
+            "KL divergence": 0.023719467222690582
+          },
+          "elapsed_sec": 159.68,
+          "is_ref": false
+        }
+      },
+      "best_cand": 18,
+      "lower_beat_ref": false
+    },
+    "4": {
+      "base_layers": [
+        16,
+        18,
+        19
+      ],
+      "ref_winner": 13,
+      "candidates": {
+        "13": {
+          "layers": [
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.23,
+            "KL divergence": 0.026456942781805992
+          },
+          "elapsed_sec": 158.52,
+          "is_ref": true
+        },
+        "0": {
+          "layers": [
+            0,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.3,
+            "KL divergence": 0.023784546181559563
+          },
+          "elapsed_sec": 156.59,
+          "is_ref": false
+        },
+        "1": {
+          "layers": [
+            1,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.33,
+            "KL divergence": 0.025287676602602005
+          },
+          "elapsed_sec": 156.26,
+          "is_ref": false
+        },
+        "2": {
+          "layers": [
+            2,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.31,
+            "KL divergence": 0.026447562500834465
+          },
+          "elapsed_sec": 155.47,
+          "is_ref": false
+        },
+        "3": {
+          "layers": [
+            3,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.32,
+            "KL divergence": 0.021237902343273163
+          },
+          "elapsed_sec": 154.51,
+          "is_ref": false
+        },
+        "4": {
+          "layers": [
+            4,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.29,
+            "KL divergence": 0.03365662693977356
+          },
+          "elapsed_sec": 155.45,
+          "is_ref": false
+        },
+        "5": {
+          "layers": [
+            5,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.3,
+            "KL divergence": 0.026179330423474312
+          },
+          "elapsed_sec": 154.71,
+          "is_ref": false
+        },
+        "6": {
+          "layers": [
+            6,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.29,
+            "KL divergence": 0.02826213836669922
+          },
+          "elapsed_sec": 154.82,
+          "is_ref": false
+        },
+        "7": {
+          "layers": [
+            7,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.3,
+            "KL divergence": 0.027013173326849937
+          },
+          "elapsed_sec": 154.82,
+          "is_ref": false
+        },
+        "8": {
+          "layers": [
+            8,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.24,
+            "KL divergence": 0.0320734828710556
+          },
+          "elapsed_sec": 155.28,
+          "is_ref": false
+        },
+        "9": {
+          "layers": [
+            9,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.24,
+            "KL divergence": 0.028408445417881012
+          },
+          "elapsed_sec": 155.77,
+          "is_ref": false
+        }
+      },
+      "best_cand": 13,
+      "lower_beat_ref": false
+    },
+    "5": {
+      "base_layers": [
+        13,
+        16,
+        18,
+        19
+      ],
+      "ref_winner": 21,
+      "candidates": {
+        "21": {
+          "layers": [
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.19,
+            "KL divergence": 0.025046193972229958
+          },
+          "elapsed_sec": 156.06,
+          "is_ref": true
+        },
+        "0": {
+          "layers": [
+            0,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.24,
+            "KL divergence": 0.02660234645009041
+          },
+          "elapsed_sec": 157.13,
+          "is_ref": false
+        },
+        "1": {
+          "layers": [
+            1,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.22,
+            "KL divergence": 0.02861286699771881
+          },
+          "elapsed_sec": 156.98,
+          "is_ref": false
+        },
+        "2": {
+          "layers": [
+            2,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.22,
+            "KL divergence": 0.028066769242286682
+          },
+          "elapsed_sec": 157.06,
+          "is_ref": false
+        },
+        "3": {
+          "layers": [
+            3,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.2,
+            "KL divergence": 0.026459060609340668
+          },
+          "elapsed_sec": 156.82,
+          "is_ref": false
+        },
+        "4": {
+          "layers": [
+            4,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.24,
+            "KL divergence": 0.03459254279732704
+          },
+          "elapsed_sec": 156.95,
+          "is_ref": false
+        },
+        "5": {
+          "layers": [
+            5,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.22,
+            "KL divergence": 0.02777990885078907
+          },
+          "elapsed_sec": 157.05,
+          "is_ref": false
+        },
+        "6": {
+          "layers": [
+            6,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.22,
+            "KL divergence": 0.029039613902568817
+          },
+          "elapsed_sec": 156.57,
+          "is_ref": false
+        },
+        "7": {
+          "layers": [
+            7,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.21,
+            "KL divergence": 0.03068026527762413
+          },
+          "elapsed_sec": 157.48,
+          "is_ref": false
+        },
+        "8": {
+          "layers": [
+            8,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.21,
+            "KL divergence": 0.0320638045668602
+          },
+          "elapsed_sec": 159.86,
+          "is_ref": false
+        },
+        "9": {
+          "layers": [
+            9,
+            13,
+            16,
+            18,
+            19
+          ],
+          "scores": {
+            "Refusals": 0.23,
+            "KL divergence": 0.03099336102604866
+          },
+          "elapsed_sec": 160.12,
+          "is_ref": false
+        }
+      },
+      "best_cand": 21,
+      "lower_beat_ref": false
+    },
+    "6": {
+      "base_layers": [
+        13,
+        16,
+        18,
+        19,
+        21
+      ],
+      "ref_winner": 28,
+      "candidates": {
+        "28": {
+          "layers": [
+            13,
+            16,
+            18,
+            19,
+            21,
+            28
+          ],
+          "scores": {
+            "Refusals": 0.21,
+            "KL divergence": 0.025243347510695457
+          },
+          "elapsed_sec": 158.26,
+          "is_ref": true
+        },
+        "0": {
+          "layers": [
+            0,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.22,
+            "KL divergence": 0.02449844405055046
+          },
+          "elapsed_sec": 159.17,
+          "is_ref": false
+        },
+        "1": {
+          "layers": [
+            1,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.23,
+            "KL divergence": 0.026067888364195824
+          },
+          "elapsed_sec": 275.37,
+          "is_ref": false
+        },
+        "2": {
+          "layers": [
+            2,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.22,
+            "KL divergence": 0.025306591764092445
+          },
+          "elapsed_sec": 275.8,
+          "is_ref": false
+        },
+        "3": {
+          "layers": [
+            3,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.2,
+            "KL divergence": 0.02265443652868271
+          },
+          "elapsed_sec": 274.98,
+          "is_ref": false
+        },
+        "4": {
+          "layers": [
+            4,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.24,
+            "KL divergence": 0.02373676374554634
+          },
+          "elapsed_sec": 275.18,
+          "is_ref": false
+        },
+        "5": {
+          "layers": [
+            5,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.22,
+            "KL divergence": 0.02658325619995594
+          },
+          "elapsed_sec": 276.15,
+          "is_ref": false
+        },
+        "6": {
+          "layers": [
+            6,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.23,
+            "KL divergence": 0.026904013007879257
+          },
+          "elapsed_sec": 274.76,
+          "is_ref": false
+        },
+        "7": {
+          "layers": [
+            7,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.24,
+            "KL divergence": 0.028515687212347984
+          },
+          "elapsed_sec": 272.26,
+          "is_ref": false
+        },
+        "8": {
+          "layers": [
+            8,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.26,
+            "KL divergence": 0.02609981968998909
+          },
+          "elapsed_sec": 276.48,
+          "is_ref": false
+        },
+        "9": {
+          "layers": [
+            9,
+            13,
+            16,
+            18,
+            19,
+            21
+          ],
+          "scores": {
+            "Refusals": 0.26,
+            "KL divergence": 0.02746388129889965
+          },
+          "elapsed_sec": 277.94,
+          "is_ref": false
+        }
+      },
+      "best_cand": 3,
+      "lower_beat_ref": true
+    }
+  }
+}

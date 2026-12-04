@@ -88,8 +88,16 @@ def main():
     parser.add_argument("--quantization", default="NONE", choices=["NONE", "L4_NF4"])
     parser.add_argument("--cache-path", default="/content/cache/gemma4_26b_a4b_seed42_ara.pt")
     parser.add_argument("--out-dir", default="/content/results_26b")
+    parser.add_argument("--seed-from", default="", help="Optional prior greedy_progress.json to reuse matching base_layers candidates")
     args = parser.parse_args()
     sys.argv = [sys.argv[0]]
+
+    seed_steps = []
+    if args.seed_from and Path(args.seed_from).exists():
+        seed_data = json.loads(Path(args.seed_from).read_text(encoding="utf-8"))
+        if seed_data.get("model") == args.model and seed_data.get("quantization") == args.quantization and seed_data.get("batch_size") == args.batch_size:
+            seed_steps = seed_data.get("steps", [])
+            print(f"Loaded {len(seed_steps)} seed steps from {args.seed_from}", flush=True)
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -185,6 +193,15 @@ def main():
             )
         step_rec = state["steps"][step_idx - 1]
         base_layers = list(step_rec["base_layers"])
+        if len(seed_steps) >= step_idx and sorted(seed_steps[step_idx - 1].get("base_layers", [])) == sorted(base_layers):
+            reused = 0
+            for k, v in seed_steps[step_idx - 1].get("candidates", {}).items():
+                if k not in step_rec["candidates"]:
+                    step_rec["candidates"][k] = v
+                    reused += 1
+            if reused:
+                save_state()
+                print(f"[Step {step_idx}] Reused {reused} matching candidates for base_layers={base_layers}", flush=True)
         remaining = [l for l in candidate_pool if l not in base_layers]
         if not remaining:
             break
