@@ -134,25 +134,26 @@ def _set_nested_attr(root: nn.Module, path: str, value: torch.Tensor) -> None:
 def load_heretic_model_l4(settings: Settings) -> Model:
     """Load google/gemma-4-26B-A4B-it into a Heretic Model instance on L4 (24 GB VRAM)."""
     model_id = settings.model
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
-    processor = AutoProcessor.from_pretrained(model_id)
+    revision_kwargs = {"revision": settings.model_commit} if settings.model_commit else {}
+    tokenizer = AutoTokenizer.from_pretrained(model_id, **revision_kwargs)
+    processor = AutoProcessor.from_pretrained(model_id, **revision_kwargs)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
     supports_system_role = chat_template_supports_system_role(tokenizer)
 
-    cfg = AutoConfig.from_pretrained(model_id)
+    cfg = AutoConfig.from_pretrained(model_id, **revision_kwargs)
     with init_empty_weights():
         raw_model = AutoModelForImageTextToText.from_config(cfg, dtype=torch.bfloat16)
 
     _replace_experts_and_linears(raw_model)
 
-    idx_path = hf_hub_download(model_id, "model.safetensors.index.json")
+    idx_path = hf_hub_download(model_id, "model.safetensors.index.json", **revision_kwargs)
     weight_map: dict[str, str] = json.loads(open(idx_path, encoding="utf-8").read())["weight_map"]
     shards = sorted(set(weight_map.values()))
 
     for shard_name in shards:
-        shard_path = hf_hub_download(model_id, shard_name)
+        shard_path = hf_hub_download(model_id, shard_name, **revision_kwargs)
         print(f"Streaming shard {shard_name} into 4-bit NF4 on cuda:0...", flush=True)
         with safe_open(shard_path, framework="pt", device="cpu") as f:
             for key in f.keys():
@@ -181,7 +182,7 @@ def load_heretic_model_l4(settings: Settings) -> Model:
 
     heretic_model = Model.__new__(Model)
     heretic_model.settings = settings
-    heretic_model.revision_kwargs = {}
+    heretic_model.revision_kwargs = revision_kwargs
     heretic_model.tokenizer = tokenizer
     heretic_model.processor = processor
     heretic_model.supports_system_role = supports_system_role

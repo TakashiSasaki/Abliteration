@@ -61,7 +61,7 @@ Executed on Colab `A100 SHAPE_STANDARD (40 GB)` using `--quantization L4_NF4 --b
    - Always run `colab_get_balance()`, `colab_list_runtimes()`, and `colab_list_specs()` before `colab_create_runtime`.
    - Always pass `variant="VARIANT_GPU"` on both top-level and `fallback_specs`. Order: `G4 SHAPE_STANDARD -> A100 SHAPE_HIGHMEM -> A100 SHAPE_STANDARD -> L4 SHAPE_STANDARD`.
    - On `FAILED_PRECONDITION`, do NOT retry in a tight loop; verify `colab_list_runtimes() == []` and wait 30–60 min.
-   - Install deps in Colab before running: `pip install -q heretic-llm bitsandbytes` (check `transformers` stays `>= 5.x` with `transformers.models.gemma4`).
+   - Install deps in Colab before running: `pip install -q 'heretic-llm==2.1.0'` (check that Transformers supports `transformers.models.gemma4`).
    - Monitor background runs with `colab_wait_background(timeout_seconds<=120)`.
    - Retrieve files via `colab_read_file` (use `encoding="base64"` on `.gz` or chunked reads) BEFORE deleting runtime.
    - Immediately call `colab_delete_runtime(runtime_name=...)`, verify `assignments_count == 0` via `colab_get_balance()`, append CCU usage to `ccu_history.jsonl`, and `git commit` inside `/data/Abliteration/main/`.
@@ -70,13 +70,15 @@ Executed on Colab `A100 SHAPE_STANDARD (40 GB)` using `--quantization L4_NF4 --b
 
 ## 4. Exact Steps to Execute Phase 2
 
+For the initial 21-case run, use the [Phase 2 run specification](docs/PHASE2_EXPERT_MASK_RUN.md) for the case list, input revisions, and checkpoint verification.
+
 1. Acquire GPU runtime (`G4` -> `A100 HIGHMEM` -> `A100 STANDARD` -> `L4`). Record `ccu_start` and UTC start time.
 2. Upload files via `colab_write_file`:
    - `scripts/gemma4_26b_a4b/l4_loader.py` -> `/content/l4_loader.py`
    - `scripts/gemma4_26b_a4b/expert_hooks.py` -> `/content/expert_hooks.py`
    - `scripts/gemma4_26b_a4b/phase2_expert_mask_ablation.py` -> `/content/phase2_expert_mask_ablation.py`
    - `results/gemma4_26b_a4b/experts/phase1_routing_profile.json` -> `/content/results_26b_experts/phase1_routing_profile.json`
-3. Install packages in Colab: `pip install -q heretic-llm bitsandbytes`.
+3. Install packages in Colab: `pip install -q 'heretic-llm==2.1.0'`.
 4. Launch Phase 2 in background (`colab_start_background`):
    - Recommended runtime budget (fits comfortably inside 1h runtime limit; `Evaluator.get_scores()` takes ~60–90s on A100, ~200s on L4):
      - On `A100-40GB` / `L4`:
