@@ -95,7 +95,23 @@ def main() -> None:
         print(f"Baseline ({results['baseline_elapsed_sec']}s): {results['baseline']}", flush=True)
 
     top_cands = profile["rankings"]["top_by_weight_diff"][: args.top_n]
-    controls = profile["rankings"]["neutral_controls"][: args.n_controls]
+
+    # Select active neutral controls (frequently used on both splits, minimal weight_diff)
+    fg = profile["good"]["selection_freq"]
+    fb = profile["bad"]["selection_freq"]
+    wg = profile["good"]["avg_weight"]
+    wb = profile["bad"]["avg_weight"]
+    active_neutral: list[dict[str, Any]] = []
+    for l_idx in range(profile["num_layers"]):
+        for e_idx in range(profile["num_experts"]):
+            if fg[l_idx][e_idx] >= 0.05 and fb[l_idx][e_idx] >= 0.05:
+                active_neutral.append({
+                    "layer": l_idx,
+                    "expert": e_idx,
+                    "weight_diff": wb[l_idx][e_idx] - wg[l_idx][e_idx],
+                })
+    active_neutral.sort(key=lambda x: abs(x["weight_diff"]))
+    controls = active_neutral[: args.n_controls] if active_neutral else profile["rankings"]["neutral_controls"][: args.n_controls]
 
     queue: list[tuple[str, str, list[tuple[int, int]]]] = []
     for row in top_cands:
