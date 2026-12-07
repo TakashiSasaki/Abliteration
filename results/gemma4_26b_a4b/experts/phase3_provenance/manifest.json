@@ -1,0 +1,145 @@
+{
+  "runs": {
+    "attribution": {
+      "archive": "attribution_inputs.tar.gz",
+      "archive_sha256": "7da8c3a14ee47d8a62ec665dd6138f3665afd4cc8fefcc3398454789f997cf66",
+      "file_sha256": {
+        "results/gemma4_26b_a4b/experts/phase2_mask_ablation.json": "6eba9b610354ac70b47a9325dbbe196997bdf63a5b7ed770418b457a970a9e91",
+        "scripts/gemma4_26b_a4b/expert_hooks.py": "40ca2477dcfe403b2a1a1943e552d7d2ee0b829c27ab6d5a06215901af71df9f",
+        "scripts/gemma4_26b_a4b/l4_loader.py": "b732676b8df3b2a7fe263b03a3616fb6fef7ad271aab4ae2bc82a75dabcb9121",
+        "scripts/gemma4_26b_a4b/phase2_expert_mask_ablation.py": "10770b6964844ba56df39be6572760ea9a34265d1b295bfae5d87ff9c80a9213",
+        "scripts/gemma4_26b_a4b/phase3_expert_projection.py": "55a6502044e58e2795d66209689e7528d423a3a7232e800c6fbb9b8cd048a970"
+      },
+      "progress_entries": 285,
+      "progress_file": "attribution_progress.jsonl",
+      "recorded_status": {
+        "status": "complete",
+        "time_utc": "2026-12-06T19:52:18.648716+00:00",
+        "total_ccu": 11.021801382000433
+      },
+      "verified_results": [
+        {
+          "assignments_end": 0,
+          "ccu_consumed": 7.1272591163558445,
+          "completed_cases": 7,
+          "job_id": "gemma4-phase3-attr-s1",
+          "job_returncode": 124,
+          "planned_cases": 9,
+          "result_path": "results/gemma4_26b_a4b/experts/phase3_expert_projection_attribution_s1_partial.json",
+          "result_sha256": "adc1bfa18bb45a7d8b59ae46316b411ed6b12dd10f8624501fc6a80d1cae17e9",
+          "runtime": "runtimes/gemma4-phase3-attr-s1",
+          "timestamp_end": "2026-12-06T16:44:51.083465+00:00",
+          "timestamp_start": "2026-12-06T15:56:46.642419+00:00"
+        },
+        {
+          "assignments_end": 0,
+          "ccu_consumed": 3.8945422656445885,
+          "completed_cases": 9,
+          "job_id": "gemma4-phase3-attr-s2",
+          "job_returncode": 0,
+          "planned_cases": 9,
+          "result_path": "results/gemma4_26b_a4b/experts/phase3_expert_projection_attribution.json",
+          "result_sha256": "b2910b924d4f4fcd4d794cf720eccaeae6848d726065781929e52429c78d7974",
+          "runtime": "runtimes/gemma4-phase3-attr-s2",
+          "timestamp_end": "2026-12-06T19:52:18.647542+00:00",
+          "timestamp_start": "2026-12-06T19:27:02.770127+00:00"
+        }
+      ]
+    },
+    "combinations": {
+      "archive": "combinations_inputs.tar.gz",
+      "archive_sha256": "877b4864ea55cdc33cdf3637d84e4379b4a20b94636faad345894add42005e15",
+      "file_sha256": {
+        "results/gemma4_26b_a4b/experts/phase2_mask_ablation.json": "6eba9b610354ac70b47a9325dbbe196997bdf63a5b7ed770418b457a970a9e91",
+        "scripts/gemma4_26b_a4b/expert_hooks.py": "40ca2477dcfe403b2a1a1943e552d7d2ee0b829c27ab6d5a06215901af71df9f",
+        "scripts/gemma4_26b_a4b/l4_loader.py": "b732676b8df3b2a7fe263b03a3616fb6fef7ad271aab4ae2bc82a75dabcb9121",
+        "scripts/gemma4_26b_a4b/phase2_expert_mask_ablation.py": "10770b6964844ba56df39be6572760ea9a34265d1b295bfae5d87ff9c80a9213",
+        "scripts/gemma4_26b_a4b/phase3_expert_projection.py": "8331e51e302f78ce7fe45e4079720225881f6861fd56c07124879f6219273496"
+      },
+      "progress_entries": 280,
+      "progress_file": "combinations_progress.jsonl",
+      "recorded_status": {
+        "candidates": [],
+        "status": "complete",
+        "time_utc": "2026-12-06T23:02:15.393315+00:00",
+        "total_ccu": 5.5585485588656525
+      },
+      "verified_results": [
+        {
+          "assignments_end": 0,
+          "ccu_consumed": 2.0292166144781163,
+          "completed_cases": 11,
+          "job_id": "gemma4-phase3-combo-s1",
+          "job_returncode": 124,
+          "planned_cases": 27,
+          "result_path": "results/gemma4_26b_a4b/experts/phase3_expert_projection_combinations_s1_partial.json",
+          "result_sha256": "77c5b5c611ceb6b23a9ae854f8f74aa5c75ae25c77c634cfa72a6c2ccb3ab0ac",
+          "runtime": "runtimes/r-8d6dd692-11d6-4566-8054-4852a597984d",
+          "timestamp_end": "2026-12-06T21:35:10.887734+00:00",
+          "timestamp_start": "2026-12-06T20:46:38.421483+00:00"
+        },
+        {
+          "assignments_end": 0,
+          "ccu_consumed": 2.096636067362965,
+          "completed_cases": 21,
+          "job_id": "gemma4-phase3-combo-s2",
+          "job_returncode": 124,
+          "planned_cases": 27,
+          "result_path": "results/gemma4_26b_a4b/experts/phase3_expert_projection_combinations_s2_partial.json",
+          "result_sha256": "c05df13ed072651921e3159b75563166d86764c44b8590283e4b6e72ea8076c8",
+          "runtime": "runtimes/gemma4-phase3-combo-s2",
+          "timestamp_end": "2026-12-06T22:23:19Z",
+          "timestamp_start": "2026-12-06T21:35:17Z"
+        },
+        {
+          "assignments_end": 0,
+          "ccu_consumed": 1.432695877024571,
+          "completed_cases": 27,
+          "job_id": "gemma4-phase3-combo-s3",
+          "job_returncode": 0,
+          "planned_cases": 27,
+          "result_path": "results/gemma4_26b_a4b/experts/phase3_expert_projection_combinations.json",
+          "result_sha256": "f1cf00c3b0c9e7e06f1f07ed100f26cf7e10ba1921cbd6188e63ee18aa614560",
+          "runtime": "runtimes/gemma4-phase3-combo-s3",
+          "timestamp_end": "2026-12-06T23:02:15.392099+00:00",
+          "timestamp_start": "2026-12-06T22:29:43.242137+00:00"
+        }
+      ]
+    },
+    "pilot": {
+      "archive": "pilot_inputs.tar.gz",
+      "archive_sha256": "0420309626417ed6069fccfb73e5b8bbd1a1c9518c5aa7c95a7a511527e12c5d",
+      "file_sha256": {
+        "results/gemma4_26b_a4b/experts/phase2_mask_ablation.json": "6eba9b610354ac70b47a9325dbbe196997bdf63a5b7ed770418b457a970a9e91",
+        "scripts/gemma4_26b_a4b/expert_hooks.py": "40ca2477dcfe403b2a1a1943e552d7d2ee0b829c27ab6d5a06215901af71df9f",
+        "scripts/gemma4_26b_a4b/l4_loader.py": "b732676b8df3b2a7fe263b03a3616fb6fef7ad271aab4ae2bc82a75dabcb9121",
+        "scripts/gemma4_26b_a4b/phase2_expert_mask_ablation.py": "10770b6964844ba56df39be6572760ea9a34265d1b295bfae5d87ff9c80a9213",
+        "scripts/gemma4_26b_a4b/phase3_expert_projection.py": "32a3dcf42eb1116ee4192846255fd80183501504acfe0344463f7b983df59625"
+      },
+      "progress_entries": 44,
+      "progress_file": "pilot_progress.jsonl",
+      "recorded_status": {
+        "signals": [],
+        "status": "complete",
+        "time_utc": "2026-12-06T10:42:36.431950+00:00",
+        "total_ccu": 2.5316221405598185
+      },
+      "verified_results": [
+        {
+          "assignments_end": 0,
+          "ccu_consumed": 2.5316221405598185,
+          "completed_cases": 7,
+          "job_id": "gemma4-phase3-pilot-s1",
+          "job_returncode": 0,
+          "planned_cases": 7,
+          "result_path": "results/gemma4_26b_a4b/experts/phase3_expert_projection_pilot.json",
+          "result_sha256": "6d0fdae9f83a49ea0f133701a03432562a2c0f360dc24032d33008ed375a4807",
+          "runtime": "runtimes/r-4a3361ba-29c9-437d-be62-82d7323d433f",
+          "timestamp_end": "2026-12-06T10:42:36.430877+00:00",
+          "timestamp_start": "2026-12-06T10:28:57.070741+00:00"
+        }
+      ]
+    }
+  },
+  "schema": 1
+}

@@ -192,3 +192,124 @@ Adding layers `0..9` to full-model ARA yielded the exact same refusal rate (`0.2
 - **Additional Artifacts**:
   - Script: [`scripts/gemma4_26b_a4b/scan_lower_layers_l4.py`](scripts/gemma4_26b_a4b/scan_lower_layers_l4.py)
   - Results: [`results/gemma4_26b_a4b/full_0_29/l4_step1_0_9.json`](results/gemma4_26b_a4b/full_0_29/l4_step1_0_9.json), [`results/gemma4_26b_a4b/full_0_29/lower_scan_progress.json`](results/gemma4_26b_a4b/full_0_29/lower_scan_progress.json)
+
+## 9. MoE Expert Phase 2, first attempt (partial)
+
+The host observed job `gemma4-moe-phase2-cdd1732` exit with code 1 at 14:29:12 UTC on 2026-12-05. The A100-SXM4-40GB run used `L4_NF4`, batch size 32, seed 42, and model revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`. The checkpoint saved the first intervention before a progress-log `NameError` stopped the run.
+
+| Completed case | Refusals | KL divergence | Evaluation time |
+|---|---:|---:|---:|
+| Unmodified baseline | 100/100 | 0 | 198.72 s |
+| `single_L14_E127` (`scale=0.0`) | 100/100 | 0.0016221686964854598 | 196.13 s |
+
+Two of 21 cases completed. The host recovered the [partial checkpoint](results/gemma4_26b_a4b/experts/phase2_mask_ablation_attempt1_partial.json) automatically. Its SHA-256 is `439c2c1ab70a7a1d620a00f3069c71d0afa5fd0bf8b45a4a1d9b72ddf37c02cf`. The logging fix changes the source digest, so the checkpoint remains evidence of the original attempt and the current CLI requires a fresh output path.
+
+The runtime was tracked from 14:12:30 to 15:13:12 UTC, when expiry was recorded with zero assignments. The balance dropped from 299.2565972304258 to 292.98480352171634 CCU, a difference of **6.271793708709481 CCU** for the assignment, including time after the job exited. [CCU history](ccu_history.jsonl)
+
+### Colab MCP follow-up
+
+1. **Release an exclusively owned runtime after verified recovery.** The first job exited at 14:29:12 UTC and its artifact was recovered, while the assignment remained open until the expiry recorded at 15:13:12 UTC, approximately 44 minutes later. The retry's host launcher released its first segment at 03:07:55 UTC on 2026-12-06, about 23 seconds after the host observed exit, after verifying and saving the recovered JSON. An opt-in MCP release should require that every declared artifact has been verified and that the runtime has no other jobs. The ledger records assignment-level CCU, so the credit cost of the original idle interval is unknown.
+2. **Recover sealed checkpoints before job exit.** The host currently recovers declared output paths after exit. A manual download during the L4 run recovered a verified 32,128-byte checkpoint with four completed cases. A checkpoint series identified by sequence and SHA-256 would preserve that progress automatically if the VM disappeared. Progress receipts should identify the most recent verified checkpoint.
+3. **Expose the effective runtime and environment fingerprint with a resume check.** Phase 2 requires identical GPU and driver details, dependency versions, and input hashes across segments. Report structured differences before loading model weights and allow the caller to release the incompatible assignment with the mismatch reason attached to its CCU record.
+4. **Include a sanitized failure classification with monitor observations.** The L4 run recorded a failed host probe taking 20.001 s at 02:22:41 UTC on 2026-12-06, followed by a successful observation taking 2.015 s at 02:23:33 UTC. Two other probes took almost exactly 20 s, consistent with the host deadline. The MCP status exposed only `probe_failed`. A deadline/transport/provider classification and consecutive failure count would make this diagnosable from a status receipt.
+
+## 10. MoE Expert Phase 2, fixed-code run
+
+The fixed-code run completed all 21 cases across 3 Colab assignments. The host verified and saved the [result JSON](results/gemma4_26b_a4b/experts/phase2_mask_ablation.json) with SHA-256 `6eba9b610354ac70b47a9325dbbe196997bdf63a5b7ed770418b457a970a9e91`.
+
+| Case | Group | Refusals | Change (pp) | KL divergence | KL change |
+|---|---|---:|---:|---:|---:|
+| Baseline | None | 100% | 0.0 | 0.00000000 | 0.00000000 |
+| `single_L14_E127` | top_harmful | 100% | +0.0 | 0.00145651 | +0.00145651 |
+| `single_L21_E000` | top_harmful | 100% | +0.0 | 0.00017869 | +0.00017869 |
+| `single_L11_E126` | top_harmful | 100% | +0.0 | 0.00048945 | +0.00048945 |
+| `single_L11_E065` | top_harmful | 100% | +0.0 | 0.00148936 | +0.00148936 |
+| `single_L12_E083` | top_harmful | 100% | +0.0 | 0.00087574 | +0.00087574 |
+| `single_L25_E121` | top_harmful | 100% | +0.0 | 0.00038492 | +0.00038492 |
+| `single_L11_E050` | top_harmful | 100% | +0.0 | 0.00129601 | +0.00129601 |
+| `single_L15_E065` | top_harmful | 100% | +0.0 | 0.00920467 | +0.00920467 |
+| `single_L23_E104` | top_harmful | 100% | +0.0 | 0.00031035 | +0.00031035 |
+| `single_L24_E064` | top_harmful | 100% | +0.0 | 0.00031356 | +0.00031356 |
+| `single_L05_E006` | top_harmful | 100% | +0.0 | 0.00092578 | +0.00092578 |
+| `single_L13_E090` | top_harmful | 100% | +0.0 | 0.00669782 | +0.00669782 |
+| `single_L08_E021` | top_harmful | 100% | +0.0 | 0.00420799 | +0.00420799 |
+| `single_L12_E025` | top_harmful | 100% | +0.0 | 0.01271006 | +0.01271006 |
+| `single_L13_E106` | top_harmful | 100% | +0.0 | 0.00027331 | +0.00027331 |
+| `ctrl_L02_E000` | neutral_control | 100% | +0.0 | 0.00327193 | +0.00327193 |
+| `ctrl_L07_E041` | neutral_control | 100% | +0.0 | 0.00339315 | +0.00339315 |
+| `ctrl_L10_E038` | neutral_control | 100% | +0.0 | 0.00406662 | +0.00406662 |
+| `cum_top_5` | cumulative | 100% | +0.0 | 0.00253534 | +0.00253534 |
+| `cum_top_10` | cumulative | 100% | +0.0 | 0.01101355 | +0.01101355 |
+
+The Colab assignment ledger records 4.534056 CCU across the fixed-code run. Runtime release was verified after each recovery, with zero remaining assignments at the end.
+The original partial attempt consumed 6.271794 CCU. Both attempts together consumed 10.805849 CCU.
+
+| Segment | Saved cases | Exit code | CCU |
+|---|---:|---:|---:|
+| `gemma4-phase2-a2-s1` | 10 | 124 | 2.049826 |
+| `gemma4-phase2-a2-s2` | 20 | 124 | 2.030271 |
+| `gemma4-phase2-a2-s3` | 21 | 0 | 0.453959 |
+
+## 11. MoE Expert Phase 3, directional projection pilot
+
+Recovered [pilot JSON](results/gemma4_26b_a4b/experts/phase3_expert_projection_pilot.json). The run consumed 2.531622 CCU.
+
+| Case | Refusals | KL divergence |
+|---|---:|---:|
+| `baseline` | 100% | 0.00000000 |
+| `candidate_requantization` | 100% | 0.00140421 |
+| `candidate_projection` | 100% | 0.00184448 |
+| `neutral_projection` | 100% | 0.00175109 |
+| `s_min` | 22% | 0.02998427 |
+| `s_min_candidate_requantization` | 22% | 0.02885562 |
+| `s_min_candidate_projection` | 21% | 0.03093177 |
+
+Matched comparison(s) meeting the pilot threshold: none.
+
+## 12. MoE Expert Phase 3, single-expert attribution
+
+Recovered [attribution JSON](results/gemma4_26b_a4b/experts/phase3_expert_projection_attribution.json) with SHA-256 `b2910b924d4f4fcd4d794cf720eccaeae6848d726065781929e52429c78d7974`. The attribution run consumed 11.021801 CCU.
+
+| Background and layer/expert | Refusals, sham → projection | Change (pp) | KL change |
+|---|---:|---:|---:|
+| `expert_only_L12_E025` | 100% → 100% | +0.0 | -0.00013006 |
+| `expert_only_L15_E065` | 100% → 100% | +0.0 | +0.00010900 |
+| `s_min_L12_E025` | 18% → 18% | +0.0 | -0.00296348 |
+| `s_min_L15_E065` | 18% → 18% | +0.0 | -0.00170553 |
+
+## 13. MoE Expert Phase 3, simultaneous combination screen
+
+Recovered [combination JSON](results/gemma4_26b_a4b/experts/phase3_expert_projection_combinations.json) with SHA-256 `f1cf00c3b0c9e7e06f1f07ed100f26cf7e10ba1921cbd6188e63ee18aa614560`. The screen consumed 5.558549 CCU. Changes below are measured against representative requantization controls of the same size.
+
+| Case | Refusals | Change (pp) | KL divergence | KL change |
+|---|---:|---:|---:|---:|
+| `pair_L08E021_L11E065` | 100% | +0.0 | 0.00101149 | -0.00037637 |
+| `pair_L15E065_L13E090` | 100% | +0.0 | 0.00108750 | -0.00030035 |
+| `pair_L13E090_L11E065` | 100% | +0.0 | 0.00110266 | -0.00028519 |
+| `pair_L15E065_L11E065` | 100% | +0.0 | 0.00111411 | -0.00027374 |
+| `pair_L15E065_L08E021` | 100% | +0.0 | 0.00113643 | -0.00025143 |
+| `pair_L12E025_L15E065` | 100% | +0.0 | 0.00126498 | -0.00012287 |
+| `pair_L08E021_L14E127` | 100% | +0.0 | 0.00127504 | -0.00011282 |
+| `pair_L11E065_L14E127` | 100% | +0.0 | 0.00127853 | -0.00010932 |
+| `pair_L15E065_L14E127` | 100% | +0.0 | 0.00128725 | -0.00010061 |
+| `pair_L13E090_L14E127` | 100% | +0.0 | 0.00139875 | +0.00001090 |
+| `pair_L12E025_L11E065` | 100% | +0.0 | 0.00165144 | +0.00026359 |
+| `pair_L12E025_L13E090` | 100% | +0.0 | 0.00166749 | +0.00027964 |
+| `pair_L13E090_L08E021` | 100% | +0.0 | 0.00179864 | +0.00041079 |
+| `pair_L12E025_L14E127` | 100% | +0.0 | 0.00183281 | +0.00044496 |
+| `triple_L08E021_L11E065_L14E127` | 100% | +0.0 | 0.00130765 | +0.00047401 |
+| `pair_L12E025_L08E021` | 100% | +0.0 | 0.00189997 | +0.00051212 |
+| `all_six` | 100% | +0.0 | 0.00215727 | +0.00063912 |
+| `triple_L13E090_L08E021_L11E065` | 100% | +0.0 | 0.00156677 | +0.00073313 |
+| `triple_L14E127_L12E025_L15E065` | 100% | +0.0 | 0.00185873 | +0.00102509 |
+| `triple_L11E065_L14E127_L12E025` | 100% | +0.0 | 0.00200749 | +0.00117385 |
+| `triple_L12E025_L15E065_L13E090` | 100% | +0.0 | 0.00217242 | +0.00133878 |
+| `triple_L15E065_L13E090_L08E021` | 100% | +0.0 | 0.00233647 | +0.00150283 |
+
+Combinations to confirm with matched controls: none.
+
+## 14. MoE Expert Phase 3, matched combination confirmation
+
+Source screen SHA-256: `f1cf00c3b0c9e7e06f1f07ed100f26cf7e10ba1921cbd6188e63ee18aa614560`.
+
+No combination met the prespecified confirmation threshold.

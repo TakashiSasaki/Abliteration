@@ -320,7 +320,7 @@ def run_evaluation(out_path: Path, conditions: dict, cases: dict, settings) -> N
         }
         save_json(out_path, results)
         print(
-            f"[{group}] {key} ({elapsed}s) -> "
+            f"[{case['group']}] {key} ({elapsed}s) -> "
             f"Refusals={scores.get('Refusals')}, KL={scores.get('KL divergence'):.4f}",
             flush=True,
         )
