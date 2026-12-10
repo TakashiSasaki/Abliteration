@@ -1,0 +1,7 @@
+# Exploratory expert comparison, fixed before selection-set evaluation
+
+At layer 19, choose expert 187 as the largest positive difference in mean final-input-token router weight between the 20 harmful and 20 harmless direction-set prompts in routing-p3-summary.json. On this data the mean weights are 0.3485 and 0.0919; it is selected for 20/20 and 13/20 prompts. This was also the expert observed in the earlier single-prompt implementation control, but that prompt was not used to choose the direction-set statistic.
+
+Choose expert 45 as a neutral comparison: among experts selected on at least 28 of the 40 direction-set prompts, excluding expert 187, it has the smallest absolute harmful-minus-harmless mean-weight difference (about -0.0106). It was selected on 39/40 prompts. The frequency and weight distributions are not identical to expert 187 and both can affect utility; this is an imperfect control.
+
+Compare the two masks against the same unmodified logits on four previously used selection prompts (000, 001, 020, 021), verifying unchanged routing and original weights and recording full-vocabulary KL. This is an exploratory implementation/impact experiment, not a held-out refusal or quality assessment. Prompt topics are confounded with the harmful/harmless labels, comparisons cover many experts, and the observed difference does not establish refusal selectivity or causation. The decision uses direction-split observations only; no held-out examples were inspected.

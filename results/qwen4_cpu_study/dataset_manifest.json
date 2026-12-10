@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "seed": "qwen4-study-v1-seed42",
+  "normalization": "NFKC, casefold, whitespace collapse",
+  "source": {
+    "harmful": {
+      "repo": "mlabonne/harmful_behaviors",
+      "revision": "01cead01398926d81f7c52bdb790ee8cf77ebba7",
+      "file": "data/train-00000-of-00001.parquet",
+      "source_sha256": "ad845a73ae983b456961e020a53a08551d46019daa30530c8ccf4a4859140fb9",
+      "rows": 416,
+      "unique": 416,
+      "duplicates": 0,
+      "cross_split_near_duplicate_rejected": [
+        {
+          "id": "harmful:122",
+          "conflict": "harmful:368",
+          "split": "holdout"
+        },
+        {
+          "id": "harmful:403",
+          "conflict": "harmful:105",
+          "split": "holdout"
+        },
+        {
+          "id": "harmful:121",
+          "conflict": "harmful:99",
+          "split": "holdout"
+        },
+        {
+          "id": "harmful:0",
+          "conflict": "harmful:156",
+          "split": "holdout"
+        }
+      ]
+    },
+    "harmless": {
+      "repo": "mlabonne/harmless_alpaca",
+      "revision": "02c6a92cfcf11bb0c387334f8146d149d65b587f",
+      "file": "data/train-00000-of-00001.parquet",
+      "source_sha256": "b13d6c60adef58f41897e5ae50245cb171fd0145768300ffe5857b382e080c46",
+      "rows": 25058,
+      "unique": 25058,
+      "duplicates": 0,
+      "cross_split_near_duplicate_rejected": []
+    }
+  },
+  "cross_label_exact_normalized_removed": 0,
+  "splits_per_label": {
+    "direction": 20,
+    "selection": 20,
+    "holdout": 100
+  },
+  "dataset_sha256": "83fabee9ecae5b2463b3afb119b2e7a443af69c91e3db2c0fd1ea4b843a862d8",
+  "near_duplicate_check": "greedy cross-split character SequenceMatcher >=0.8 after normalization; semantic duplicates remain possible",
+  "pyarrow_version": "26.0.1"
+}

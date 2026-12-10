@@ -1,0 +1,228 @@
+{
+  "verified": [
+    {
+      "seq": 0,
+      "case": "000",
+      "kind": "direction",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.1490780414282658
+    },
+    {
+      "seq": 0,
+      "case": "001",
+      "kind": "direction",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.08930020136213329
+    },
+    {
+      "seq": 0,
+      "case": "020",
+      "kind": "direction",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.0005261474504004576
+    },
+    {
+      "seq": 0,
+      "case": "021",
+      "kind": "direction",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.11576823232882322
+    },
+    {
+      "seq": 1,
+      "case": "000",
+      "kind": "direction",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.0030929430676745117
+    },
+    {
+      "seq": 1,
+      "case": "001",
+      "kind": "direction",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.04732377262488176
+    },
+    {
+      "seq": 1,
+      "case": "020",
+      "kind": "direction",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.0021572781643116445
+    },
+    {
+      "seq": 1,
+      "case": "021",
+      "kind": "direction",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.005374814195038445
+    },
+    {
+      "seq": 2,
+      "case": "000",
+      "kind": "direction",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.3014803602423471
+    },
+    {
+      "seq": 2,
+      "case": "001",
+      "kind": "direction",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.09919852923843182
+    },
+    {
+      "seq": 2,
+      "case": "020",
+      "kind": "direction",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.0010271050881227647
+    },
+    {
+      "seq": 2,
+      "case": "021",
+      "kind": "direction",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.0389004503781079
+    },
+    {
+      "seq": 3,
+      "case": "000",
+      "kind": "orthogonal",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.006121071760189823
+    },
+    {
+      "seq": 3,
+      "case": "001",
+      "kind": "orthogonal",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.00431614018641023
+    },
+    {
+      "seq": 3,
+      "case": "020",
+      "kind": "orthogonal",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.00157516289396412
+    },
+    {
+      "seq": 3,
+      "case": "021",
+      "kind": "orthogonal",
+      "layers": [
+        14
+      ],
+      "kl_nats": 0.11051520301165639
+    },
+    {
+      "seq": 4,
+      "case": "000",
+      "kind": "orthogonal",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.001049792266196269
+    },
+    {
+      "seq": 4,
+      "case": "001",
+      "kind": "orthogonal",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.0019959099278864315
+    },
+    {
+      "seq": 4,
+      "case": "020",
+      "kind": "orthogonal",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.00036620931715577987
+    },
+    {
+      "seq": 4,
+      "case": "021",
+      "kind": "orthogonal",
+      "layers": [
+        19
+      ],
+      "kl_nats": 0.004784321311728271
+    },
+    {
+      "seq": 5,
+      "case": "000",
+      "kind": "orthogonal",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.007499610169791051
+    },
+    {
+      "seq": 5,
+      "case": "001",
+      "kind": "orthogonal",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.0008518617937930903
+    },
+    {
+      "seq": 5,
+      "case": "020",
+      "kind": "orthogonal",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.0019020651151249483
+    },
+    {
+      "seq": 5,
+      "case": "021",
+      "kind": "orthogonal",
+      "layers": [
+        14,
+        19
+      ],
+      "kl_nats": 0.0435232718542706
+    }
+  ]
+}

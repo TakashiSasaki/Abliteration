@@ -1,0 +1,12 @@
+{
+  "boot": "d0533db3-6743-4e1a-9a35-488218735699",
+  "cpu": "model name\t: Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "memtotal": [
+    "MemTotal:       53467180 kB",
+    "MemFree:        19790108 kB",
+    "MemAvailable:   51184088 kB"
+  ],
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "rustingstrata_sha256": "2d29ab57c07a681d359ce786ac6f34aeafa6c7cc4df00f9f670e240e5266c179",
+  "rustingstrata_version": "rustingstrata 1.6.1\n"
+}

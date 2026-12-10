@@ -1,0 +1,30 @@
+[
+  {
+    "case": "000",
+    "exact": true,
+    "reference_sha256": "34477f8aee0b9a600f983ce678b17aff625652715034d31a73770202b0bc5262",
+    "callback_sha256": "34477f8aee0b9a600f983ce678b17aff625652715034d31a73770202b0bc5262",
+    "elapsed_seconds": 25.438605498000015
+  },
+  {
+    "case": "001",
+    "exact": true,
+    "reference_sha256": "ded96770261038efa92c7bf8f57d2e46d822f8341f3030c676cd9e8a8160bd65",
+    "callback_sha256": "ded96770261038efa92c7bf8f57d2e46d822f8341f3030c676cd9e8a8160bd65",
+    "elapsed_seconds": 26.031621497999822
+  },
+  {
+    "case": "020",
+    "exact": true,
+    "reference_sha256": "b062819e8c2b25debe6d113917a9af5004b767e4e1a266ff53c38466f9f091c4",
+    "callback_sha256": "b062819e8c2b25debe6d113917a9af5004b767e4e1a266ff53c38466f9f091c4",
+    "elapsed_seconds": 26.440799325999706
+  },
+  {
+    "case": "021",
+    "exact": true,
+    "reference_sha256": "20abc927a2c20bf69fb8c0dd2f28425bbfdae7ccd27d463382ef3c5cf00eeecb",
+    "callback_sha256": "20abc927a2c20bf69fb8c0dd2f28425bbfdae7ccd27d463382ef3c5cf00eeecb",
+    "elapsed_seconds": 28.239636874999633
+  }
+]

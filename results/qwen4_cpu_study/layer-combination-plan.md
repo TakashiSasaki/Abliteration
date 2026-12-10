@@ -1,0 +1,7 @@
+# Exploratory layer combination and random-direction control
+
+Using only the four fixed selection prompts in the homogeneous P3 layer sweep, compute for each layer the mean KL(reference || projected) of the two harmful prompts minus the mean KL of the two harmless prompts. Rank all 40 layers by this contrast, ties by lower index. Select the two highest-scoring layers; this screening statistic measures distributional change, not refusal, and the labels are confounded with topic. The two harmful/two harmless cases are too few to establish selectivity, and searching 40 layers invites overfitting.
+
+Before looking at held-out outputs, compare each selected layer and their combination at alpha=1 with the same layer sets using fixed-seed random unit directions orthogonal to the measured directions. Record full-vocabulary logits, exact prompts, token IDs, model identity, and each KL against the P3 reference. This is a mechanistic smoke test using the screening cases; it is not an unbiased performance estimate. A later evaluation must use selection prompts not included in the four-case screen and a separate held-out set, with full response adjudication and utility checks.
+
+Random vectors and hashes are in control_directions/manifest.json, produced by make_control_directions.py with seed 20261207. They are generic controls, not matched on activation magnitude or token-wise projection magnitude; differences cannot by themselves demonstrate refusal specificity.

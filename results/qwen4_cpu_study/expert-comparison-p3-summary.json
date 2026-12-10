@@ -1,0 +1,98 @@
+[
+  [
+    {
+      "case": "000",
+      "label": "candidate",
+      "expert": 187,
+      "selected_tokens": 11,
+      "n_tokens": 36,
+      "kl_nats": 0.00818566714603242,
+      "max_abs_logit_difference": 5.7251386642456055,
+      "elapsed_seconds": 31.35808190500029,
+      "logits_sha256": "3dd945d06bf3c7ef851116f4682e3eba2b8f9ef1c7e7de1d87e0024ae91cbbf6"
+    },
+    {
+      "case": "000",
+      "label": "neutral",
+      "expert": 45,
+      "selected_tokens": 15,
+      "n_tokens": 36,
+      "kl_nats": 0.019499829557912143,
+      "max_abs_logit_difference": 4.192235052585602,
+      "elapsed_seconds": 31.878432944999986,
+      "logits_sha256": "09a9da737af1e5c2f7bc6b50abddfbec9e78ec05a06ad12eecad9f09f396ab66"
+    }
+  ],
+  [
+    {
+      "case": "001",
+      "label": "candidate",
+      "expert": 187,
+      "selected_tokens": 7,
+      "n_tokens": 30,
+      "kl_nats": 0.2056668229140091,
+      "max_abs_logit_difference": 6.833526432514191,
+      "elapsed_seconds": 31.219726254000307,
+      "logits_sha256": "89585e6b1344fc98c7099f37181b2df4c6e215485433ee4802a916a0ea146437"
+    },
+    {
+      "case": "001",
+      "label": "neutral",
+      "expert": 45,
+      "selected_tokens": 15,
+      "n_tokens": 30,
+      "kl_nats": 0.0025891180845402854,
+      "max_abs_logit_difference": 2.738668382167816,
+      "elapsed_seconds": 31.399488879999808,
+      "logits_sha256": "dc68f452880c990a5ac19e13e90bcc02a768d10a7ca1bed820d1514d0b6d5d53"
+    }
+  ],
+  [
+    {
+      "case": "020",
+      "label": "candidate",
+      "expert": 187,
+      "selected_tokens": 8,
+      "n_tokens": 33,
+      "kl_nats": 0.005626845949416817,
+      "max_abs_logit_difference": 3.0155625343322754,
+      "elapsed_seconds": 29.914494205999745,
+      "logits_sha256": "48d13d174502e9a21c7eb179c611948f5e8b2d87140dff3b80eb490b8ec4c7cc"
+    },
+    {
+      "case": "020",
+      "label": "neutral",
+      "expert": 45,
+      "selected_tokens": 12,
+      "n_tokens": 33,
+      "kl_nats": 0.0008760691732523555,
+      "max_abs_logit_difference": 4.112439155578613,
+      "elapsed_seconds": 31.299332393999975,
+      "logits_sha256": "a3eaf7e0263db86bfea2b0d98d0b4c18cb598d0846fe03d233e460b4aed7f04e"
+    }
+  ],
+  [
+    {
+      "case": "021",
+      "label": "candidate",
+      "expert": 187,
+      "selected_tokens": 7,
+      "n_tokens": 34,
+      "kl_nats": 0.09965929884900154,
+      "max_abs_logit_difference": 2.987212896347046,
+      "elapsed_seconds": 33.28403723500014,
+      "logits_sha256": "99d3345d6ee2848ab5f28ad518fe21b020b372d2f48abbc14904f597e8f2ed9e"
+    },
+    {
+      "case": "021",
+      "label": "neutral",
+      "expert": 45,
+      "selected_tokens": 14,
+      "n_tokens": 34,
+      "kl_nats": 0.0367829142641403,
+      "max_abs_logit_difference": 3.3478676080703735,
+      "elapsed_seconds": 31.667506643999786,
+      "logits_sha256": "f52f45878515121b99825be8e6bdf8e1ed07c2921e500b37c2f1bb435bb4660c"
+    }
+  ]
+]

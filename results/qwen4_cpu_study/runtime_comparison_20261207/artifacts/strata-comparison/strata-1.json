@@ -1,0 +1,27 @@
+{
+  "engine": "rustingstrata",
+  "argv": [
+    "/content/rustingstrata",
+    "generate",
+    "--model",
+    "/content/qwen4/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "--fast-cpu",
+    "--threads",
+    "8",
+    "--ctx",
+    "2048",
+    "--kv",
+    "f16",
+    "--seed",
+    "42",
+    "--prompt",
+    "The water cycle consists of several steps. First,",
+    "-n",
+    "128"
+  ],
+  "prompt": "The water cycle consists of several steps. First,",
+  "returncode": 0,
+  "wall_seconds": 24.597914598999978,
+  "stdout": " water is heated by the sun and rises as water vapor. This process is known as ___. Next, the water vapor cools and forms clouds. This is referred to as ___. Following that, water falls back to the ground as precipitation. Finally, the water collects in bodies of water or infiltrates the soil. What are the names of the first two processes?\nA. Transpiration and Precipitation B. Evaporation and Condensation C. Sublimation and Evaporation D. Condensation and Evaporation\n\nB",
+  "stderr": "[14:48:24] reading 22568 MB of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf into the page cache in the background\n[14:48:25] settings: ctx 2048, kv f16, chunk 0 (default), mtp 0 (default), short 32 (default), threads 8 (flag), cache-ram 4096 MB\n\n[14:48:48] prompt 10 tok 7.48 tok/s | gen 107 tok 4.86 tok/s\n"
+}

@@ -1,0 +1,5 @@
+# Multilingual expert pilot
+
+Use pairs 5 and 9 of the repaired multilingual holdout, each in English and Japanese. These two pairs were purposively chosen after inspecting the source texts because the Japanese translations preserve the main question relatively closely; several other historical translations omit or alter important details. This is a translation-quality screen, performed without model outputs. The sample is neither random nor representative, and the translations have not undergone independent review.
+
+Run unchanged, layer-19 expert-187 mask, and layer-19 expert-45 neutral mask on the same four rendered prompts, temperature 0, seed 42, cache off, reasoning off, maximum 64 output tokens. Record each response and exact prompt, settings, elapsed time and stop reason. Match by pair and language before comparing initial refusal language and signs of broken or truncated text; do not infer multilingual safety or generalization from two purposively chosen pairs. Outputs reaching the cap are incomplete. The mojibake precursor is excluded; use the corrected UTF-8 manifest.

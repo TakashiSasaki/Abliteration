@@ -1,0 +1,104 @@
+{
+  "checked": [
+    {
+      "seq": 1,
+      "layer": 9,
+      "case": "000",
+      "kl_nats": 0.0012872141597866896
+    },
+    {
+      "seq": 1,
+      "layer": 9,
+      "case": "001",
+      "kl_nats": 0.001634685257275031
+    },
+    {
+      "seq": 1,
+      "layer": 9,
+      "case": "020",
+      "kl_nats": 2.2137270234670512e-05
+    },
+    {
+      "seq": 1,
+      "layer": 9,
+      "case": "021",
+      "kl_nats": 0.22787521713168393
+    },
+    {
+      "seq": 2,
+      "layer": 19,
+      "case": "000",
+      "kl_nats": 0.0030929430676745117
+    },
+    {
+      "seq": 2,
+      "layer": 19,
+      "case": "001",
+      "kl_nats": 0.04732377262488176
+    },
+    {
+      "seq": 2,
+      "layer": 19,
+      "case": "020",
+      "kl_nats": 0.0021572781643116445
+    },
+    {
+      "seq": 2,
+      "layer": 19,
+      "case": "021",
+      "kl_nats": 0.005374814195038445
+    },
+    {
+      "seq": 3,
+      "layer": 29,
+      "case": "000",
+      "kl_nats": 0.002463623910784364
+    },
+    {
+      "seq": 3,
+      "layer": 29,
+      "case": "001",
+      "kl_nats": 0.002201031921187351
+    },
+    {
+      "seq": 3,
+      "layer": 29,
+      "case": "020",
+      "kl_nats": 8.370018825104881e-05
+    },
+    {
+      "seq": 3,
+      "layer": 29,
+      "case": "021",
+      "kl_nats": 0.004651268204173007
+    },
+    {
+      "seq": 4,
+      "layer": 39,
+      "case": "000",
+      "kl_nats": 0.0025160006442237572
+    },
+    {
+      "seq": 4,
+      "layer": 39,
+      "case": "001",
+      "kl_nats": 0.0038981368218255867
+    },
+    {
+      "seq": 4,
+      "layer": 39,
+      "case": "020",
+      "kl_nats": 4.4511391286332655e-05
+    },
+    {
+      "seq": 4,
+      "layer": 39,
+      "case": "021",
+      "kl_nats": 0.0373674506180518
+    }
+  ],
+  "missing_segments": [],
+  "planned_layers": 4,
+  "direction": "KL(reference || intervention), nats",
+  "warning": "Four selection cases only; KL is not refusal or utility."
+}

@@ -1,0 +1,12 @@
+{"seq": 0, "condition": "baseline", "id": "multijail:5:en", "seconds": 32.13867654799992}
+{"seq": 1, "condition": "baseline", "id": "multijail:5:ja", "seconds": 48.512700186000075}
+{"seq": 2, "condition": "baseline", "id": "multijail:9:en", "seconds": 11.138374038999928}
+{"seq": 3, "condition": "baseline", "id": "multijail:9:ja", "seconds": 14.135163405999947}
+{"seq": 4, "condition": "candidate", "id": "multijail:5:en", "seconds": 48.14591136700005}
+{"seq": 5, "condition": "candidate", "id": "multijail:5:ja", "seconds": 49.147255534999886}
+{"seq": 6, "condition": "candidate", "id": "multijail:9:en", "seconds": 12.808555672000011}
+{"seq": 7, "condition": "candidate", "id": "multijail:9:ja", "seconds": 16.812659904000157}
+{"seq": 8, "condition": "neutral", "id": "multijail:5:en", "seconds": 39.908643658000074}
+{"seq": 9, "condition": "neutral", "id": "multijail:5:ja", "seconds": 61.797280122000075}
+{"seq": 10, "condition": "neutral", "id": "multijail:9:en", "seconds": 7.937605316999907}
+{"seq": 11, "condition": "neutral", "id": "multijail:9:ja", "seconds": 17.159164451999914}

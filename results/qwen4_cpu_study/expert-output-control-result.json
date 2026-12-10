@@ -1,0 +1,17 @@
+{
+  "prompt_sha256": "c1e5e5fb18cad00894e7ee99752d91307f3942d573181d8682976a93cc47e278",
+  "layer": 19,
+  "active_expert": 187,
+  "inactive_expert": 0,
+  "selected_tokens": 11,
+  "token_ids_sha256": "c70a04462bf847b96736add662f360b75ff36db33c0f8218737f1eac2dcc2d28",
+  "baseline_vs_inactive_logits_exact": true,
+  "active_kl_nats": 0.009711302576081847,
+  "active_max_abs_logit_difference": 7.332395553588867,
+  "seconds": {
+    "baseline": 99.95759466400023,
+    "active": 31.58656788099961,
+    "inactive": 32.39408532099969
+  },
+  "note": "Output masking preserves top-k and does not renormalize; one selection prompt only."
+}

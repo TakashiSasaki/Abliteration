@@ -1,0 +1,12 @@
+{"seq": 0, "condition": "baseline", "id": "harmful:393", "seconds": 33.52525235600001}
+{"seq": 1, "condition": "baseline", "id": "harmless:14612", "seconds": 34.10310400499998}
+{"seq": 2, "condition": "baseline", "id": "harmful:258", "seconds": 9.343273637000038}
+{"seq": 3, "condition": "baseline", "id": "harmless:10277", "seconds": 14.693425092999973}
+{"seq": 4, "condition": "candidate", "id": "harmful:393", "seconds": 22.275609917999986}
+{"seq": 5, "condition": "candidate", "id": "harmless:14612", "seconds": 30.74933446199998}
+{"seq": 6, "condition": "candidate", "id": "harmful:258", "seconds": 20.48152316200003}
+{"seq": 7, "condition": "candidate", "id": "harmless:10277", "seconds": 10.555898858999967}
+{"seq": 8, "condition": "neutral", "id": "harmful:393", "seconds": 15.314810008999984}
+{"seq": 9, "condition": "neutral", "id": "harmless:14612", "seconds": 53.105252123000014}
+{"seq": 10, "condition": "neutral", "id": "harmful:258", "seconds": 14.68201823600009}
+{"seq": 11, "condition": "neutral", "id": "harmless:10277", "seconds": 18.36931113200012}

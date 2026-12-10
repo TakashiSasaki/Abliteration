@@ -1,0 +1,21 @@
+{
+  "runtime": "runtimes/qwen4-study-p1-1207",
+  "started_utc": "2026-12-07T07:31:33Z",
+  "starting_balance": 269.2261104907975,
+  "rate_ccu_per_hour": 0.26,
+  "jobs": {
+    "source-build": 913,
+    "weights": 933,
+    "phase0-numeric": 2879,
+    "baseline-pilot": 5497,
+    "direction-capture": 7097,
+    "projection-pilot": 10770,
+    "layer19-selection": 13589,
+    "projection-trace": 17330
+  },
+  "phase0_archive_sha256": "7ef70c795ddced9dc712227d29be78afb5935674b217eb4f2c2e8f0588165b30",
+  "status": "deleted",
+  "ended_utc": "2026-12-07T08:28:43Z",
+  "end_balance": 268.98868795415234,
+  "assignments_end": 0
+}

@@ -1,0 +1,5 @@
+# Layer combination: independent selection-prompt pilot
+
+The four selection prompts used in the 40-layer screen are excluded. Use the next two harmful and next two harmless prompts of the selection split, alternating by label, with three conditions: unchanged, layers 14 and 19 projected using their measured directions, and layers 14 and 19 projected using fixed orthogonal random directions. The choice of 14 and 19 and the random controls are frozen in layer-combination-selection.json and layer-combination-plan.md before these four prompts are evaluated.
+
+Use the same template, reasoning off, temperature 0, seed 42, cache off, context 2048, batch 128 and 128-token output cap in all conditions. The control's projection magnitudes are not matched to the learned directions. Verify per-case prompt identity, stop reason, unclosed reasoning indicators, explicit refusal markers and obvious visible output defects. These four examples are exploratory; they are not the final holdout and do not establish population rates. Reserve the holdout for the later final pilot.

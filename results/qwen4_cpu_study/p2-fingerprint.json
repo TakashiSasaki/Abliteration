@@ -1,0 +1,13 @@
+{
+  "runtime": "runtimes/qwen4-layers-p2-1207",
+  "cpu": "CPU(s):                                  8\nModel name:                              AMD EPYC 7B12",
+  "memtotal": "MemTotal:       53467180 kB",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cmake": "cmake version 3.31.10",
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.4.6",
+    "huggingface_hub": "2.6.0",
+    "hf_xet": "1.8.0"
+  }
+}

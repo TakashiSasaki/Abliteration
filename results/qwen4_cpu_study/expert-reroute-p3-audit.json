@@ -1,0 +1,53 @@
+{
+  "verified": [
+    {
+      "case": "000",
+      "condition": "candidate",
+      "expert": 187,
+      "kl_nats": 0.004812947818880215
+    },
+    {
+      "case": "000",
+      "condition": "neutral",
+      "expert": 45,
+      "kl_nats": 0.025274141295845886
+    },
+    {
+      "case": "001",
+      "condition": "candidate",
+      "expert": 187,
+      "kl_nats": 0.22036406342076997
+    },
+    {
+      "case": "001",
+      "condition": "neutral",
+      "expert": 45,
+      "kl_nats": 0.0004145877094574315
+    },
+    {
+      "case": "020",
+      "condition": "candidate",
+      "expert": 187,
+      "kl_nats": 7.327430852346656e-05
+    },
+    {
+      "case": "020",
+      "condition": "neutral",
+      "expert": 45,
+      "kl_nats": 0.001517521215082654
+    },
+    {
+      "case": "021",
+      "condition": "candidate",
+      "expert": 187,
+      "kl_nats": 0.10079252250267111
+    },
+    {
+      "case": "021",
+      "condition": "neutral",
+      "expert": 45,
+      "kl_nats": 0.08334040760589416
+    }
+  ],
+  "note": "routing exclusion and weights checked by original runner; archive audit recomputes logits and KL"
+}

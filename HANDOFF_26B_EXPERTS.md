@@ -60,7 +60,7 @@ The [run manifest](results/gemma4_26b_a4b/experts/phase3_provenance/manifest.jso
 
 | Stage | Results | Execution record |
 |---|---|---|
-| Phase 1 routing | [Routing profile JSON](results/gemma4_26b_a4b/experts/phase1_routing_profile.json) | [Routing findings and conditions](#22-phase-1-findings-summary) |
+| Phase 1 routing | [Routing profile JSON](results/gemma4_26b_a4b/experts/phase1_routing_profile.json) | [Expert layout and token routing](docs/GEMMA4_MOE_ROUTING.md) and [routing findings and conditions](#22-phase-1-findings-summary) |
 | Phase 2 masks | [Final 21-case JSON](results/gemma4_26b_a4b/experts/phase2_mask_ablation.json) | [Run specification](docs/PHASE2_EXPERT_MASK_RUN.md) and [attempt history with checkpoints](EXPERIMENT_REPORT_26B_A4B.md#9-moe-expert-phase-2-first-attempt-partial) |
 | Phase 3 projections | [Pilot JSON](results/gemma4_26b_a4b/experts/phase3_expert_projection_pilot.json), [single-expert JSON](results/gemma4_26b_a4b/experts/phase3_expert_projection_attribution.json), [combination JSON](results/gemma4_26b_a4b/experts/phase3_expert_projection_combinations.json) | [Phase 3 run specification](docs/PHASE3_EXPERT_PROJECTION.md) and [manifest with progress logs and per-segment hashes](results/gemma4_26b_a4b/experts/phase3_provenance/manifest.json) |
 

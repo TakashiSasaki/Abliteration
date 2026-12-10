@@ -1,0 +1,9 @@
+# TorchTPU 小規模試行: 割り当て未確認
+
+2026-12-08 UTC、Colab MCP から TPU v6e-1 standard (`frost-torchtpu-v6e-1208`, request_id `7826c11e-7df9-45a8-945d-9e3608cf3759`) と v5e-1 standard (`frost-torchtpu-v5e-1208`, request_id `470e5abc-3101-4c21-b044-267433879ff9`) を順次1回ずつ要求。どちらも Colab MCP transport `context deadline exceeded`、HTTP status と provider code は未取得。provider が割り当てを拒否した、TPU の空きがない、あるいは quota を超えたとは結論できない。各タイムアウト後に `list_runtimes=[]`、最終 `assignments_count=0`、`consumption_rate_hourly=0`、残高開始・終了とも 267.81312107652 CCU。遅延請求の可能性は残る。
+
+実TPU が得られず、TorchTPU のインストール・行列積・小さなモデル推論は未実行。検証コードは `scripts/qwen4_cpu_study/torchtpu_probe.py`。これは本来 2×2 の行列積を TPU 上で実行し、device と行列を記録する。1テストの成功でも Frost、Qwen4 重みや推論速度を検証したことにはならない。Google Colab MCP の通信障害か提供側容量のどちらかも判別できず、同一要求を延々と繰り返さなかった。
+
+## Retry after Colab MCP changes, 2026-12-08
+
+v6e-1 request `torchtpu-retry-v6-1208` received provider response `The service is currently unavailable`, no provider code, HTTP 200; it was not the previous local transport deadline. Subsequent v5e-1 `torchtpu-retry-v5-1208` allocated and sole-assignment rate was 3.43 CCU/h. Python 3.13.18, torch 2.14.1+cpu, torch_tpu 0.2.0, libtpu 0.0.50; GPU was not used. `torchtpu_probe.py` created torch tensors on tpu:0, computed [[19,22],[43,50]], copied to CPU and verified expected values; first operation including initialization/compilation took 0.9703 sec, not a throughput benchmark. Exit code 0; result v5-success.json SHA256 26443053be42ae613179a9a10043d61f41d8b582bbd411d3f3aa267d2a284c81. Runtime deletion followed by separate list=[] and assignments_count=0, rate=0. Starting and ending balance 267.81312107652 CCU; display may lag. Using the observed expiration minus one-hour as an approximate start and final check as end gives about 73 sec and approximately 0.070 CCU at 3.43 CCU/h; true billed amount unknown. No language model or Frost model was run.

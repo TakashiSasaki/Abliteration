@@ -1,0 +1,11 @@
+{
+  "boot_id": "c21110ed-bef6-41c6-81e7-d1d734e3ab53",
+  "cpu": "model name\t: Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "meminfo": [
+    "MemTotal:       53467180 kB",
+    "MemFree:        49717060 kB",
+    "MemAvailable:   51972460 kB"
+  ],
+  "free_disk_bytes": 242379608064,
+  "python": "3.13.18"
+}

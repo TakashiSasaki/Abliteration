@@ -1,0 +1,15 @@
+{
+  "runtime": "runtimes/qwen4-layers-p2-1207",
+  "started_utc": "2026-12-07T08:29:59Z",
+  "starting_balance": 268.98868795415234,
+  "jobs": {
+    "prepare-source": 1484,
+    "prepare-weights": 1202,
+    "layer-sweep": 3815,
+    "build-expert-p2": 10317,
+    "expert-output-control-p2": 15493,
+    "routing-capture-p2": 16580,
+    "routing-capture-p2-retry1": 18179
+  },
+  "checkpoint_manifest": "/content/layer-sweep/checkpoint-manifest.json"
+}

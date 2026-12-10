@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/content/capture_routing_final.py", line 30, in <module>
+    selected=read_tensor(dest,f'ffn_moe_topk-{i}','i');weights=read_tensor(dest,f'ffn_moe_weights_norm-{i}','f');assert len(selected)==len(weights)==len(ids)
+                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

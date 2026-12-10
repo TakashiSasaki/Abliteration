@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "checkpoints": [
+    {
+      "seq": 0,
+      "path": "/content/routing-captures/000.json",
+      "sha256": "b0691b43001dd9d5a24672ed05b6dfcdd485afa373960656703fceec39580278",
+      "size_bytes": 259670,
+      "sealed": true
+    },
+    {
+      "seq": 1,
+      "path": "/content/routing-captures/020.json",
+      "sha256": "9863ccce295380ed4d5ee4f8e98f980a9979224b13d6b41ae6edf4898b2ac054",
+      "size_bytes": 259685,
+      "sealed": true
+    },
+    {
+      "seq": 2,
+      "path": "/content/routing-captures/001.json",
+      "sha256": "ac8d3ff96057db6aed972e9998bc5ee625babd4ad8509aaa2f7f0fcf1a14ae79",
+      "size_bytes": 252167,
+      "sealed": true
+    },
+    {
+      "seq": 3,
+      "path": "/content/routing-captures/021.json",
+      "sha256": "2b36db4b437186130943274998115c1329765a33c56af9c494c848782dba8386",
+      "size_bytes": 221823,
+      "sealed": true
+    }
+  ]
+}

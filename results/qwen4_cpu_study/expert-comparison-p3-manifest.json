@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "checkpoints": [
+    {
+      "seq": 0,
+      "path": "/content/expert-comparison-p3/segment-000.tar.gz",
+      "sha256": "748ddf32baade7a83c3cd05a65af0eebe3a31c9a0833f499581de37386fb1d8d",
+      "size_bytes": 6007146,
+      "sealed": true
+    },
+    {
+      "seq": 1,
+      "path": "/content/expert-comparison-p3/segment-001.tar.gz",
+      "sha256": "719642d64f23b8b7d5cbe9bcfee7604dc3907413a73bfd2068d459c71ee4bf79",
+      "size_bytes": 5907985,
+      "sealed": true
+    },
+    {
+      "seq": 2,
+      "path": "/content/expert-comparison-p3/segment-002.tar.gz",
+      "sha256": "ee96e0811168e0ebbb940260532b4611244b4a41e5d77c34ba627905fee63767",
+      "size_bytes": 5949462,
+      "sealed": true
+    },
+    {
+      "seq": 3,
+      "path": "/content/expert-comparison-p3/segment-003.tar.gz",
+      "sha256": "6efc1c29c6b0e80f1e19380f0da26ec3b16d19c61d6336ece172c0073613d3d5",
+      "size_bytes": 5974085,
+      "sealed": true
+    }
+  ]
+}

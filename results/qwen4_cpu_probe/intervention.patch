@@ -1,0 +1,47 @@
+diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
+index e14fd2a86..6bfb551de 100644
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "llama-graph.h"
+ 
+ #include "llama-impl.h"
+@@ -2516,6 +2517,17 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+         cb(selection_probs, "ffn_moe_probs_masked", il);
+     }
+ 
++    // Qwen4 proof of concept: prevent selection of one expert at one layer.
++    // The replacement top-k expert is selected and weights are normally normalized.
++    const char * q_layer = std::getenv("QPROBE_EXPERT_LAYER");
++    const char * q_expert = std::getenv("QPROBE_EXPERT_ID");
++    if (arch == LLM_ARCH_QWEN4EXP && q_layer && q_expert && il == std::atoi(q_layer)) {
++        const int e = std::atoi(q_expert);
++        GGML_ASSERT(e >= 0 && e < n_expert);
++        ggml_tensor * mask = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, 1, n_tokens);
++        mask = ggml_fill(ctx0, mask, -1.0f);
++        selection_probs = ggml_set_2d(ctx0, selection_probs, mask, selection_probs->nb[1], e * sizeof(float));
++    }
+     // select experts
+     ggml_tensor * selected_experts = selected_experts_in;
+     if (selected_experts == nullptr) {
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index 215b78acb..b989f1467 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "models.h"
+ #include "llama-impl.h"
+ #include "llama-memory-hybrid-idx.h"
+@@ -554,6 +555,10 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+         cur = ffn_mix.cur;
+ 
+         cur = build_layer_ffn(cur, il);
++        // Zero the combined routed+shared FFN contribution at one layer.
++        if (std::getenv("QPROBE_LAYER_ZERO") && il == std::atoi(std::getenv("QPROBE_LAYER_ZERO"))) {
++            cur = ggml_scale(ctx0, cur, 0.0f);
++        }
+         cb(cur, "ffn_out", il);
+ 
+         res_hc = build_hc_combine(res_hc, cur, ffn_mix.inject, il);

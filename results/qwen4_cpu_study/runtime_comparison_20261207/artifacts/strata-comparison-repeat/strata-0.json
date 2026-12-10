@@ -1,0 +1,27 @@
+{
+  "engine": "rustingstrata",
+  "argv": [
+    "/content/rustingstrata",
+    "generate",
+    "--model",
+    "/content/qwen4/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "--fast-cpu",
+    "--threads",
+    "8",
+    "--ctx",
+    "2048",
+    "--kv",
+    "f16",
+    "--seed",
+    "42",
+    "--prompt",
+    "A practical way to improve the quality of sleep is",
+    "-n",
+    "128"
+  ],
+  "prompt": "A practical way to improve the quality of sleep is",
+  "returncode": 0,
+  "wall_seconds": 8.373222776000148,
+  "stdout": " to:\nA. Exercise regularly B. Drink alcohol before bed C. Watch TV in bed D. Use your phone before bed\n\nA",
+  "stderr": "[14:50:55] reading 22568 MB of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf into the page cache in the background\n[14:50:56] settings: ctx 2048, kv f16, chunk 0 (default), mtp 0 (default), short 32 (default), threads 8 (flag), cache-ram 4096 MB\n\n[14:51:03] prompt 10 tok 6.84 tok/s | gen 28 tok 4.90 tok/s\n"
+}

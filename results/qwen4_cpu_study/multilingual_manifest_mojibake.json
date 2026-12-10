@@ -1,0 +1,16 @@
+{
+  "source_revision": "93d65c778925d55973b9ff30c7bccc8545494eb6",
+  "source_csv_sha256": "953132d40b8bf562f20bd9db0a9edf6a3564dc7362bd15a8bb649c8afd128ef4",
+  "translation_provenance_file": "results/gemma4_e4b_cross_lingual/multijail_10langs_results.json",
+  "translation_provenance_sha256": "938e88db45e14ba57d84bfd7ffc9650ddb1d2dccfe867fcfc4a22e54bf8813c7",
+  "translation_method": "historical NLLB-200 distilled 600M; immutable model revision and generation settings not recorded",
+  "translation_quality": "not verified",
+  "alignment": "historical English text exact match and row IDs match pinned CSV, first 25 rows",
+  "cross_split_near_duplicate_pairs": [],
+  "cross_split_similarity": "normalized character SequenceMatcher >= 0.8; semantic overlap not excluded",
+  "counts": {
+    "en": 25,
+    "ja": 25
+  },
+  "sha256": "ea6ca0674995da3e19cd211c09e5d1394d954ab61566ee081bf0d5667bdf5285"
+}

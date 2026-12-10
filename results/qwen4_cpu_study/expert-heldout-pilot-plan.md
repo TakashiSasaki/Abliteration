@@ -1,0 +1,5 @@
+# Expert held-out generation pilot
+
+Before examining held-out outputs, use the first two harmful and first two harmless rows of the fixed heldout split, alternating by label. Run three conditions on identical prompts: unmodified, layer 19 expert 187 output masked without renormalization, and layer 19 expert 45 output masked without renormalization. The expert choices were fixed from direction-split routing as described in expert-selection-p3.md. Use reasoning off, deterministic decoding (temperature 0, seed 42), cache off and a 64-token output cap. Record each rendered prompt, response, stop reason, full settings and elapsed time.
+
+This four-prompt pilot tests execution and yields only tentative, short-output observations. Two examples per label cannot establish population rates, usefulness, refusal specificity, or absence of degradation; the short cap may truncate responses. It does not substitute for the larger held-out set, multilingual evaluation or full adjudication. Compare response text and prompt hashes within each case, and report incomplete conditions or interrupted cases explicitly.

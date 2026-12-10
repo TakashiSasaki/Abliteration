@@ -1,0 +1,26 @@
+{
+  "runtime": "runtimes/qwen4-resume-p3-1207",
+  "started_utc": "2026-12-07T09:30:56Z",
+  "connection_info_expiry_last_seen_utc": "2026-12-07T11:25:33Z",
+  "starting_balance": 268.743735602877,
+  "jobs": {
+    "p3-weights": 469,
+    "p3-source": 712,
+    "p3-layer-sweep": 4551,
+    "p3-layer-sweep-retry1": 5503,
+    "p3-routing-resume": 5958,
+    "p3-layer-sweep-intel": 6562,
+    "p3-layer-sweep-continuation": 19109,
+    "p3-routing-overlap": 9482,
+    "p3-expert-comparison": 13283,
+    "p3-expert-callback-parity": 14580,
+    "p3-expert-heldout-pilot": 15558,
+    "p3-expert-multilingual-manual": 23875,
+    "p3-layer-next-manual": 24185,
+    "p3-layer-combo-manual": 32879,
+    "p3-layer-selection-manual": 35065,
+    "p3-layer-holdout-manual": 37405,
+    "p3-reroute-build": 39502,
+    "p3-reroute-manual": 40102
+  }
+}

@@ -1,0 +1,3 @@
+# TorchTPU small probe
+
+Attempt Colab TPU v6e-1, then v5e-1 if unavailable. Record allocation attempt, actual runtime device, sole-assignment CCU rate, versions, and a deterministic 2x2 PyTorch matrix multiplication on `tpu`, comparing exact CPU expected values. Record failures separately. A successful matrix operation is not evidence that Qwen4, Frost models, GGUF, or 35B weights run. If a device is available, consider a small text model separately, ensuring no GPU/CPU fallback and collecting proof. Recover results before releasing the task-owned runtime; account for usage and confirm zero assignments. Avoid prolonged allocation retries.

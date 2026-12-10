@@ -1,0 +1,7 @@
+{
+  "before_dot": 0.03548893200025202,
+  "after_dot": -2.6711171920157373e-09,
+  "expected_max_abs_error": 6.011006636885696e-09,
+  "direction_norm": 1.0000000021368363,
+  "trace_scope": "last token in final callback for raw debug prompt; with warmup enabled"
+}

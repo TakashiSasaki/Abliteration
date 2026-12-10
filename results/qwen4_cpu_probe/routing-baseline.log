@@ -1,0 +1,63 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.03.509.168 W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+0.03.509.211 W model has unused tensor blk.40.hc_attn_up.weight (size = 1441792 bytes) -- ignoring
+0.03.509.248 W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.03.509.575 W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+0.03.509.601 W model has unused tensor blk.40.hc_ffn_up.weight (size = 1441792 bytes) -- ignoring
+0.03.509.731 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1464320 bytes) -- ignoring
+0.03.510.084 W model has unused tensor blk.40.attn_q.weight (size = 11534336 bytes) -- ignoring
+0.03.510.168 W model has unused tensor blk.40.attn_k.weight (size = 720896 bytes) -- ignoring
+0.03.510.252 W model has unused tensor blk.40.attn_v.weight (size = 720896 bytes) -- ignoring
+0.03.510.435 W model has unused tensor blk.40.attn_output.weight (size = 5767168 bytes) -- ignoring
+0.03.510.557 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.03.510.579 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.03.510.610 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.03.510.729 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.03.510.851 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.03.510.867 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.03.510.878 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.03.510.934 W model has unused tensor blk.40.ffn_down_exps.weight (size = 184549376 bytes) -- ignoring
+0.03.511.084 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 184549376 bytes) -- ignoring
+0.03.511.191 W model has unused tensor blk.40.ffn_up_exps.weight (size = 184549376 bytes) -- ignoring
+0.03.511.278 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.03.511.363 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 720896 bytes) -- ignoring
+0.03.511.492 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 720896 bytes) -- ignoring
+0.03.511.621 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 720896 bytes) -- ignoring
+0.03.511.740 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 5767168 bytes) -- ignoring
+0.03.511.865 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.03.511.883 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.03.511.910 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.03.511.933 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1441792 bytes) -- ignoring
+0.03.512.020 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1441792 bytes) -- ignoring
+0.41.829.446 I cmn          init: llama threadpool init, n_threads = 8
+common_debug_cb_eval:          ffn_moe_topk-19 = (i32)       VIEW(ffn_moe_argsort-19{256, 2, 1, 1}, }) = {8, 2, 1, 1}
+    [
+        [
+            [      2.0000,     217.0000,      79.0000,    ...,     181.0000,     255.0000,       7.0000  ],
+            [      2.0000,      28.0000,     204.0000,    ...,     217.0000,     160.0000,      42.0000  ],
+        ],
+    ]
+    sum = 1837.000000
+1.00.012.649 I 
+1.00.014.562 I system_info: n_threads = 8 (n_threads_batch = 8) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+1.00.014.572 I 
+common_debug_cb_eval:          ffn_moe_topk-19 = (i32)       VIEW(ffn_moe_argsort-19{256, 8, 1, 1}, }) = {8, 8, 1, 1}
+    [
+        [
+            [      2.0000,     217.0000,       7.0000,    ...,     170.0000,      36.0000,     255.0000  ],
+            [      2.0000,     217.0000,     137.0000,    ...,     252.0000,      35.0000,      45.0000  ],
+            [     74.0000,     122.0000,     222.0000,    ...,     156.0000,     246.0000,     159.0000  ],
+            ..., 
+            [    150.0000,      85.0000,     160.0000,    ...,      14.0000,      90.0000,      57.0000  ],
+            [     52.0000,     229.0000,       8.0000,    ...,     150.0000,      90.0000,     160.0000  ],
+            [     74.0000,     122.0000,     222.0000,    ...,      57.0000,      15.0000,     193.0000  ],
+        ],
+    ]
+    sum = 7832.000000
+Model add_bos: false
+Input prompt: "Explain photosynthesis in one sentence."
+Token ids (8):
+Ex(814) plain(20139)  photos(7022) ynthesis(71163)  in(303)  one(799)  sentence(11316) .(13) 
+

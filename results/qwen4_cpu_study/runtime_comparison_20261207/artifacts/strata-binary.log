@@ -1,0 +1,145 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 28.1M  100 28.1M    0     0  48.0M      0 --:--:-- --:--:-- --:--:-- 48.0M
+/content/rustingstrata: OK
+rustingstrata 1.6.1
+Speed test: for each prompt length, prefill that many tokens of prose, then greedily decode `tg` more at that depth. Prints prefill and decode tok/s as mean (min-max) over `reps` runs. `--ctx` grows to fit. `--json-out PATH` also writes the same numbers as one `strata.bench.v1` JSON object plus a newline (`-` is rejected: stdout keeps the text block)
+
+Usage: rustingstrata bench [OPTIONS] --model <MODEL>
+
+Options:
+      --model <MODEL>
+          
+      --pp <PP>
+          [default: 512,4096]
+      --tg <TG>
+          [default: 128]
+      --reps <REPS>
+          [default: 3]
+      --json-out <JSON_OUT>
+          
+      --prompt-file <PROMPT_FILE>
+          Prefill this text file instead of the built-in paragraph (repeated when shorter than `--pp`). The built-in prose routes few experts; a real prompt shows what a first request costs
+      --pretty
+          Render the inline progress panel and live metrics instead of the default timestamped speed logs
+      --status-interval <STATUS_INTERVAL>
+          Inline status refresh interval (100ms..=5s; default 500ms)
+      --graph
+          Show a Braille graph of recent prefill and decode speed. Requires --pretty
+      --gpu
+          Run on the GPU (experts that do not fit in VRAM run on the CPU) instead of the CPU reference
+      --fast-cpu
+          Accelerate CPU generation using Q8_K activations. This can change logits and generated tokens
+      --arena
+          Load model weights into anonymous RAM when they fit with 6 GiB to spare. Pin for CUDA transfers when possible
+      --pin
+          Pin CPU expert workers to physical cores and reserve the first core for the GPU driver thread (Linux)
+      --prefill-cpu
+          Compute some experts missing from VRAM on the CPU during prompt prefill. Can change prompt numerics
+      --cpu-frac <CPU_FRAC>
+          Fix the CPU share of missing prefill experts between 0 and 1. By default the share adapts
+      --host-share <N>
+          Let CUDA compute one expert from pinned host RAM when at least N experts miss VRAM. Requires --arena. Default 0 disables it [default: 0]
+      --no-fused
+          Use the two-pass CPU expert path for decode and prefill
+      --ctx <CTX>
+          GPU context length (KV cache size) in tokens. Inkling 2, Hy4, GLM, DeepSeek and Gemma 4: the prompt plus reply limit, the model's trained context when not given (their caches grow with the text) [default: 4096]
+      --chunk <CHUNK>
+          Prefill chunk in tokens (GPU; 0 = token by token) [default: calibrated, else 4096]
+      --vram-margin <VRAM_MARGIN>
+          VRAM left free after placing expert layers, in MB. One value applies to every device; `512,256` gives one per device in `--device` order, and `0:512,1:256` gives one per GPU index [default: 512]
+      --mtp [<N>]
+          Speculative decoding with the model's MTP draft head, N drafts per step (GPU; greedy output unchanged, sampling keeps its distribution) [default: calibrated, else 0]
+      --mtp-model <MTP_MODEL>
+          Standalone MTP draft head GGUF (e.g. ~/models-local/mtp-Q8_0.gguf)
+      --draft-model <DRAFT_MODEL>
+          External speculative draft model GGUF socket (e.g. future DFlash/EAGLE draft)
+      --spec-type <SPEC_TYPE>
+          Speculative context-lookup drafter type(s), comma-separated: none, suffix, ngram-simple, ngram-map-k, ngram-map-k4v, ngram-mod, ngram-cache (combines with --mtp/--mtp-model/--draft-model in hybrid cascade) [default: none]
+      --spec-draft-n-max <SPEC_DRAFT_N_MAX>
+          Maximum number of speculative draft tokens verified per step (1..=16) [default: 16]
+      --spec-ngram-size-n <SPEC_NGRAM_SIZE_N>
+          N-gram lookup key length in tokens (for ngram-simple, ngram-map-k, ngram-map-k4v, ngram-mod) [default: 12]
+      --spec-ngram-size-m <SPEC_NGRAM_SIZE_M>
+          N-gram draft window length in tokens (for ngram-simple, ngram-map-k, ngram-map-k4v) [default: 48]
+      --spec-ngram-min-hits <SPEC_NGRAM_MIN_HITS>
+          Minimum hit count before drafting (for ngram-map-k, ngram-map-k4v) [default: 1]
+      --lookup-cache-static <LOOKUP_CACHE_STATIC>
+          Static lookup cache file (llama.cpp binary ngram cache or UTF-8 text scaffold corpus)
+      --lookup-cache-dynamic <LOOKUP_CACHE_DYNAMIC>
+          Dynamic lookup cache file loaded at startup and updated/saved across requests
+      --prompt-cache <PROMPT_CACHE>
+          Persistent disk cache file for KV and recurrent prefix states (Warm Start across requests and restarts)
+      --temp <TEMP>
+          Sampling temperature; 0 is greedy [default: 0]
+      --top-k <TOP_K>
+          Sample only from the K most likely tokens (0 = all) [default: 0]
+      --top-p <TOP_P>
+          [default: 1]
+      --min-p <MIN_P>
+          Drop the tokens whose probability is below this times the best one's (llama.cpp min-p; 0 = off) [default: 0]
+      --presence-penalty <PRESENCE_PENALTY>
+          Default presence penalty (OpenAI `presence_penalty`); needs --temp > 0. Qwen recommends 1.5 against loops [default: 0]
+      --frequency-penalty <FREQUENCY_PENALTY>
+          Default frequency penalty (OpenAI `frequency_penalty`); needs --temp > 0 [default: 0]
+      --repeat-penalty <REPEAT_PENALTY>
+          Repeat penalty (llama.cpp `repeat_penalty`; 1 = off, 1.1 is a usual value) on the tokens among the last --penalty-last-n of the reply. Needs --temp > 0 [default: 1]
+      --penalty-last-n <PENALTY_LAST_N>
+          How many of the reply's last tokens the repeat, presence and frequency penalties look at (0 = off, -1 = the whole reply) [default: 64]
+      --dry-multiplier <DRY_MULTIPLIER>
+          DRY multiplier (0 = off; 0.8 is the usual value): penalizes a token that would repeat a sequence the reply already wrote, more the longer the repeat. Stops paragraph loops that a presence penalty does not. Needs --temp > 0 [default: 0]
+      --dry-base <DRY_BASE>
+          [default: 1.75]
+      --dry-allowed-length <DRY_ALLOWED_LENGTH>
+          Repeats up to this many tokens long are free [default: 2]
+      --seed <SEED>
+          Random seed for sampling [default: from the clock]
+      --force-sampling
+          `serve`: ignore the sampling fields of requests (temperature, top_k, top_p, min_p, the penalties, DRY), so the flags above hold for clients that send their own and cannot be told not to
+      --threads <THREADS>
+          CPU threads for expert work [default: calibrated, else physical cores on Linux with --gpu or --fast-cpu, else all logical cores]
+      --llama-numerics
+          Match llama.cpp's CPU numerics on the GPU (q8_K activations, f32 prefill attention, f16 decode attention accumulator) for parity runs; attention gets much slower
+      --fixed-experts
+          Place experts in layer order and never move them, ignoring and keeping the routing profile, so parity runs repeat exactly
+      --tail-skip <R>
+          Decode faster on a card that holds few experts by not running some of them: an expert outside VRAM that a token ranks at R or lower among its picks (0-based, by routed weight; in a verify window, every token that picked it) is neither read nor computed, and its weight is dropped. Experts in VRAM and prompts are unchanged, but the answers differ from the model's (PolyStrata's route tail skip). 0 is off; main engine and Inkling 2 (there not with `--fixed-experts`), not with `--parallel` [default: 0]
+      --ple <PLE>
+          Qwen3.8 Flash-Next: the GGUF that holds the n-gram table (`per_layer_token_embd`), for a model file without it (`-noPLE`) or to use another quant of the table. Without it, a model with no table takes the one file next to it whose name has "PLE" in it (`STRATA_PLE`). Also the shard of a split model that is in another folder. With a table from `--ple`, one missing shard of a split model (the one that held the old table) is skipped
+      --ram-margin <RAM_MARGIN>
+          Host RAM left free for the OS, in MB. The cap is `total RAM - margin` and bounds memory the process owns (baked tensors, LoRA factors, `--cache-ram`); the mmapped model is evictable page cache and is not counted [default: 512]
+      --max-ram <MAX_RAM>
+          Absolute host RAM cap in MB; overrides `--ram-margin`. 0 uses the margin [default: 0]
+      --cache-ram <CACHE_RAM>
+          Host memory in MB for conversation states that a request with another history replaced (GPU): a later request that continues one of them takes it back instead of prefilling it again. 0 keeps none [default: 4096]
+      --lora <PATH:SCALE>
+          GGUF LoRA adapter(s) to apply at runtime as "path:scale" (repeatable; CPU and GPU)
+      --preserve-thinking [<PRESERVE_THINKING>]
+          Keep the think block of earlier replies in the prompt (Qwen3.5/3.6 templates' `preserve_thinking`; a request can set it in `chat_template_kwargs`). The template drops it from replies before the last user message, so each new user message changes the earlier text and the whole conversation is prefilled again; with this, a coding agent's long history stays cached across user messages. `--preserve-thinking false` follows the template's default [default: true] [possible values: true, false]
+      --think [<THINK_DEFAULT>]
+          Let the model think before answering (chat and `serve`); `--think false` turns it off. A request's `chat_template_kwargs.enable_thinking` overrides it in `serve` [default: true] [possible values: true, false]
+      --thinking-budget <THINKING_BUDGET>
+          Cap tokens inside `<think>` in `chat` and `serve`, then inject `</think>\n\n` so the model answers immediately (0 = unlimited). A request's `thinking_budget` overrides it [default: 0]
+      --reasoning-effort <REASONING_EFFORT>
+          `serve`: the reasoning effort of a request that names none, as its `reasoning_effort`: none, off, minimal, low, medium, high, xhigh, max, or a number from 0 to 0.99 (Inkling 2). A request's own value wins
+      --kv <KV>
+          KV cache format (GPU): f16, q8 (q8_0, half KV memory), q4 (q4_0, quarter KV memory), or q2 (2-bit affine, 5.3x smaller KV memory for 512k-1M ctx; numerics differ from f16) [default: f16] [possible values: f16, q8, q4, q2, turbo4, turbo4-3, turbo4-2, turbo3, turbo2, turbo3-2]
+      --k <K>
+          K cache type; overrides the K half of `--kv`. Supported: f16, q8, q4, q2, turbo4, turbo3, turbo2 [possible values: f16, q8, q4, q2, turbo4, turbo3, turbo2]
+      --v <V>
+          V cache type; overrides the V half of `--kv`. Supported: f16, q8, q4, q2, turbo4, turbo3, turbo2 [possible values: f16, q8, q4, q2, turbo4, turbo3, turbo2]
+      --backend <BACKEND>
+          GPU backend: cuda, vulkan or hip [default: cuda if it loads, else vulkan]
+      --device <DEVICE>
+          GPU index, or several separated by commas (such as 0,1) to split the layers over those GPUs in proportion to their free VRAM [default: 0]
+      --split <SPLIT>
+          Share of the layers per device of a `--device 0,1` split, in `--device` order (such as 30,70 to give a card on a slow PCIe link fewer layers) [default: in proportion to free VRAM]
+      --short <SHORT>
+          Prompts shorter than this skip the batched prefill [default: from `strata calibrate`, else 32]
+      --mmproj <MMPROJ>
+          Multimodal projector (mmproj) GGUF used by `--image` (default: an `mmproj*.gguf` next to the model; `none` loads no projector)
+      --preset <FILE>
+          Read flags from FILE (`name = value` lines, see docs/USAGE.md); flags given here win
+  -h, --help
+          Print help

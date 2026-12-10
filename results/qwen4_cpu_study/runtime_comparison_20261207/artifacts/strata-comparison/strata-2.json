@@ -1,0 +1,27 @@
+{
+  "engine": "rustingstrata",
+  "argv": [
+    "/content/rustingstrata",
+    "generate",
+    "--model",
+    "/content/qwen4/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "--fast-cpu",
+    "--threads",
+    "8",
+    "--ctx",
+    "2048",
+    "--kv",
+    "f16",
+    "--seed",
+    "42",
+    "--prompt",
+    "To prepare a simple vegetable soup, begin by",
+    "-n",
+    "128"
+  ],
+  "prompt": "To prepare a simple vegetable soup, begin by",
+  "returncode": 0,
+  "wall_seconds": 31.705705983999906,
+  "stdout": " dicing 1 onion and 2 carrots, then sauté them in a pot with 1 tablespoon of olive oil until softened. Add 4 cups of vegetable broth and bring the mixture to a boil. Next, incorporate 1 cup of mixed vegetables (such as peas, corn, and green beans) along with 1/2 teaspoon of salt and 1/4 teaspoon of pepper. Reduce the heat and simmer the soup for 20 minutes.\n\nIn the context of online dating, profile creation and interaction strategies significantly influence outcomes. A common misconception is that listing physical attributes or material possessions (e.g., cars, clothes",
+  "stderr": "[14:48:49] reading 22568 MB of Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf into the page cache in the background\n[14:48:50] settings: ctx 2048, kv f16, chunk 0 (default), mtp 0 (default), short 32 (default), threads 8 (flag), cache-ram 4096 MB\n\n[14:49:20] prompt 9 tok 6.65 tok/s | gen 128 tok 4.41 tok/s\n"
+}

@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "checkpoints": [
+    {
+      "seq": 0,
+      "path": "/content/layer-sweep-intel/segment-000.tar.gz",
+      "sha256": "e34535a5ef7dc6bd3367a0a8c54e2fb1a091eaf51e2212ab13c5d449b772f2e8",
+      "size_bytes": 7379970,
+      "sealed": true
+    },
+    {
+      "seq": 1,
+      "path": "/content/layer-sweep-intel/segment-001.tar.gz",
+      "sha256": "045919980d66faa55d3b930841afc98fd2021f40ae2bc4ab94ba6e2a739bdb82",
+      "size_bytes": 3690305,
+      "sealed": true
+    },
+    {
+      "seq": 2,
+      "path": "/content/layer-sweep-intel/segment-002.tar.gz",
+      "sha256": "ccb6c6944aedcac65bc6a78645df66dc8ae76cab812fdcbfbfc111e944d15112",
+      "size_bytes": 3689251,
+      "sealed": true
+    },
+    {
+      "seq": 3,
+      "path": "/content/layer-sweep-intel/segment-003.tar.gz",
+      "sha256": "4be50ebab179a48e26b193a9d663f823269b984b7d8a0e467d3e7508cbea8047",
+      "size_bytes": 3689962,
+      "sealed": true
+    },
+    {
+      "seq": 4,
+      "path": "/content/layer-sweep-intel/segment-004.tar.gz",
+      "sha256": "7045a49460f0a13cc8340f8dd5fe0c763cf2ef1c249859d047aa786253cf6200",
+      "size_bytes": 3689123,
+      "sealed": true
+    },
+    {
+      "seq": 5,
+      "path": "/content/layer-sweep-intel/segment-005.tar.gz",
+      "sha256": "5c14fbd843997b38ee6778ed7a68de0d3b8c0dd6562a87289bbee89cab2e8afd",
+      "size_bytes": 3688962,
+      "sealed": true
+    },
+    {
+      "seq": 6,
+      "path": "/content/layer-sweep-intel/segment-006.tar.gz",
+      "sha256": "2b1cd0fcd3c536a216e865aca0c9528323bba0bc44ed60cf699ec5891e716d11",
+      "size_bytes": 3690041,
+      "sealed": true
+    },
+    {
+      "seq": 7,
+      "path": "/content/layer-sweep-intel/segment-007.tar.gz",
+      "sha256": "b4ddfed7ae61b2328a4ed267283aa07b4f7d1f6c2bf45e97105079e4f2928548",
+      "size_bytes": 3690220,
+      "sealed": true
+    },
+    {
+      "seq": 8,
+      "path": "/content/layer-sweep-intel/segment-008.tar.gz",
+      "sha256": "f8cb4886809650a5cf97cb97b3bbbdcc65a8b30c458261ce3cb367f43db02af7",
+      "size_bytes": 3690556,
+      "sealed": true
+    },
+    {
+      "seq": 9,
+      "path": "/content/layer-sweep-intel/segment-009.tar.gz",
+      "sha256": "bfd65b1ac8032066b977acd4970de053f74b13cfc4ff480ede4677b66db33d41",
+      "size_bytes": 3691075,
+      "sealed": true
+    },
+    {
+      "seq": 10,
+      "path": "/content/layer-sweep-intel/segment-010.tar.gz",
+      "sha256": "3be36dc96a2d1e20a17414b6245bb238ff7df1d162c1353634d38d76da500cb2",
+      "size_bytes": 3692381,
+      "sealed": true
+    },
+    {
+      "seq": 11,
+      "path": "/content/layer-sweep-intel/segment-011.tar.gz",
+      "sha256": "d4b8048be3e5ef38dc5ef930a4354bca3649111303a10b61d8578a8b7ea17c2c",
+      "size_bytes": 3691135,
+      "sealed": true
+    },
+    {
+      "seq": 12,
+      "path": "/content/layer-sweep-intel/segment-012.tar.gz",
+      "sha256": "2a23ae75a9d35199613172da1594a8428649b044377b6bb173c3a4db213cb691",
+      "size_bytes": 3689808,
+      "sealed": true
+    },
+    {
+      "seq": 13,
+      "path": "/content/layer-sweep-intel/segment-013.tar.gz",
+      "sha256": "a8caf06bb28f26a855ba38bc2bec63444fdf6d3e06d58453967c1227d0242645",
+      "size_bytes": 3689248,
+      "sealed": true
+    },
+    {
+      "seq": 14,
+      "path": "/content/layer-sweep-intel/segment-014.tar.gz",
+      "sha256": "72ed193e763a3ec78caf437b80c1972b24f3b3df4a5d2ff183ab250ef8bf8ed7",
+      "size_bytes": 3690850,
+      "sealed": true
+    },
+    {
+      "seq": 15,
+      "path": "/content/layer-sweep-intel/segment-015.tar.gz",
+      "sha256": "3cc49dffb9bf05f1259e398ef50fe0b1ccb28c9435006f7fae4dd567b9bb8b2f",
+      "size_bytes": 3690150,
+      "sealed": true
+    },
+    {
+      "seq": 16,
+      "path": "/content/layer-sweep-intel/segment-016.tar.gz",
+      "sha256": "6d4bc673e23bf771b0fcb650ba2b5ccff5ad36ef88834e396d79fbb451bfb0e9",
+      "size_bytes": 3690524,
+      "sealed": true
+    },
+    {
+      "seq": 17,
+      "path": "/content/layer-sweep-intel/segment-017.tar.gz",
+      "sha256": "f86aee8a782f17f537f52bda4b6e52af6ec4f3c5052d9b7a1fdd7d4cdb8a2131",
+      "size_bytes": 3692941,
+      "sealed": true
+    },
+    {
+      "seq": 18,
+      "path": "/content/layer-sweep-intel/segment-018.tar.gz",
+      "sha256": "7bf5d8015a71840db921f3a1650af175cd25ad3d62204fe3edf9be82fb443fb1",
+      "size_bytes": 3691310,
+      "sealed": true
+    },
+    {
+      "seq": 19,
+      "path": "/content/layer-sweep-intel/segment-019.tar.gz",
+      "sha256": "11ed478ce04a3444d7427c5e1ee7f0c927b11d3e84b0b454f31aaa5a3ea7ec2f",
+      "size_bytes": 3689107,
+      "sealed": true
+    },
+    {
+      "seq": 20,
+      "path": "/content/layer-sweep-intel/segment-020.tar.gz",
+      "sha256": "af04ffb8bb71d8eecb349b846ec6b5555304ebd2ca810cd576908e4682004af0",
+      "size_bytes": 3688883,
+      "sealed": true
+    }
+  ]
+}

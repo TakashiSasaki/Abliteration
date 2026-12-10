@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/content/layer_sweep_resume.py", line 52, in <module>
+    if ref[c]['logits_sha256']!=prior['reference'][c]['logits_sha256'] or tokens[c]!=prior['tokens'][c]:raise RuntimeError('cross-runtime baseline mismatch '+c)
+                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cross-runtime baseline mismatch 000

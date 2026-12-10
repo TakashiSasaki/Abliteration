@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloaded cyber /content/frost/cyber/Q4_K_M/Cyber-Frost-35B-Q4_K_M.gguf 33504618272 seconds 101.07479215700005
+verified cyber a894153df0615b62b35038c2399f71f807b9294be8590d6034f969db9cd03b2d total_seconds 463.46054601500003
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloaded dark /content/frost/dark/Q4_K_M/Dark-Frost-35B-Q4_K_M.gguf 33504618368 seconds 112.26098499300008
+verified dark 23d391dfddf55dde79fed45f70cb2c5602071628707efe89c8b825c596ba8ec9 total_seconds 326.62105006600007

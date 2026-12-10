@@ -1,0 +1,35 @@
++ python -m pip install huggingface_hub==2.6.0 hf_xet
+Collecting huggingface_hub==2.6.0
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Requirement already satisfied: hf_xet in /usr/local/lib/python3.13/dist-packages (1.8.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (8.5.1)
+Requirement already satisfied: filelock>=3.10.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (4.3.1)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (2025.12.0)
+Requirement already satisfied: httpx2<3,>=2.0.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (2.16.2)
+Requirement already satisfied: packaging>=20.9 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (6.0.4)
+Requirement already satisfied: tqdm>=4.42.1 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (4.67.3)
+Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub==2.6.0) (4.16.0)
+Requirement already satisfied: anyio>=4.10 in /usr/local/lib/python3.13/dist-packages (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0) (4.16.0)
+Requirement already satisfied: httpcore2==2.16.2 in /usr/local/lib/python3.13/dist-packages (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0) (2.16.2)
+Requirement already satisfied: idna>=3.18 in /usr/local/lib/python3.13/dist-packages (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0) (3.20)
+Requirement already satisfied: truststore>=0.10 in /usr/local/lib/python3.13/dist-packages (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0) (0.10.5)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore2==2.16.2->httpx2<3,>=2.0.0->huggingface_hub==2.6.0) (0.16.0)
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 6.9 MB/s  0:00:00
+Installing collected packages: huggingface_hub
+  Attempting uninstall: huggingface_hub
+    Found existing installation: huggingface_hub 1.33.0
+    Uninstalling huggingface_hub-1.33.0:
+      Successfully uninstalled huggingface_hub-1.33.0
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+datasets 4.8.5 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.
+Successfully installed huggingface_hub-2.6.0
++ HF_HUB_DISABLE_PROGRESS_BARS=1
++ hf download unsloth/Qwen4-35B-A3B-GGUF --revision 85a51187d937d87d799be9a10fa30732ee31432c --include 'UD-Q4_K_M/*' --local-dir /content/qwen4
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+[32m✓ Downloaded[0m
+  path: /content/qwen4
++ sha256sum /content/qwen4/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf /content/qwen4/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf
+e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76  /content/qwen4/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4  /content/qwen4/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf

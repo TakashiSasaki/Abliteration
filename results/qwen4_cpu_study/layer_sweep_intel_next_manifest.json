@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "checkpoints": [
+    {
+      "seq": 0,
+      "path": "/content/layer-sweep-intel-next/segment-000.tar.gz",
+      "sha256": "c2ab533160439ba5def2abc47462ff06fd06a66f7e81f7ae7bf8b461f231ee2d",
+      "size_bytes": 7380546,
+      "sealed": true
+    },
+    {
+      "seq": 1,
+      "path": "/content/layer-sweep-intel-next/segment-001.tar.gz",
+      "sha256": "edec6ad4e7b76d51e73ff27d854079e8c3e3700801c893ff107a22640e741561",
+      "size_bytes": 3689517,
+      "sealed": true
+    },
+    {
+      "seq": 2,
+      "path": "/content/layer-sweep-intel-next/segment-002.tar.gz",
+      "sha256": "3076b2e69f82adf3b4307faecf314bfbea40ccf499e519620da82df8d74b3b20",
+      "size_bytes": 3690201,
+      "sealed": true
+    },
+    {
+      "seq": 3,
+      "path": "/content/layer-sweep-intel-next/segment-003.tar.gz",
+      "sha256": "5151eb7ee03969f5f45454ec202779fc6fdf35a4ab4a4ae8df83fab45e1d1520",
+      "size_bytes": 3690844,
+      "sealed": true
+    },
+    {
+      "seq": 4,
+      "path": "/content/layer-sweep-intel-next/segment-004.tar.gz",
+      "sha256": "62276085accdba2f50a2428010288f3c858b92d86bdd464831147c5a3dc3f4e0",
+      "size_bytes": 3689404,
+      "sealed": true
+    }
+  ]
+}

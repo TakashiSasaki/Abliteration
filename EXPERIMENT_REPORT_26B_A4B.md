@@ -313,3 +313,37 @@ Combinations to confirm with matched controls: none.
 Source screen SHA-256: `f1cf00c3b0c9e7e06f1f07ed100f26cf7e10ba1921cbd6188e63ee18aa614560`.
 
 No combination met the prespecified confirmation threshold.
+
+## 15. Does expert-specific layer selection change refusal rates?
+
+The recorded results show no reduction in refusal rate from changing the intervention layer for a given expert index. Gemma 4 assigns expert indices within each MoE block. For example, L11.E065 and L15.E065 are distinct sets of weights, so an index-matched comparison measures a change of intervention target. The two targets are defined by their layer and expert indices in [the intervention code](scripts/gemma4_26b_a4b/expert_hooks.py).
+
+### Phase 2 single-expert masks
+
+All 21 cases, including the baseline, refused 100 of 100 prompts. Two expert indices were tested in more than one layer. The KL values below are relative to the unmodified baseline. L02.E000 was selected as a neutral control and L21.E000 as a ranked candidate. [Phase 2 result](results/gemma4_26b_a4b/experts/phase2_mask_ablation.json)
+
+| Expert index | Targets | Refusals | KL divergence |
+|---|---|---|---|
+| E065 | L11 → L15 | 100% → 100% | 0.00148936 → 0.00920467 |
+| E000 | L02 → L21 | 100% → 100% | 0.00327193 → 0.00017869 |
+
+### Phase 3 layer substitutions in combinations
+
+The table covers all six pairs of configurations in the screen that replace L11.E065 with L15.E065 while keeping every other target fixed. Both configurations in each row refused 100 of 100 prompts. KL is from the unmodified baseline, and ΔKL is the L15 configuration minus the L11 configuration. These are contrasts between projected configurations. The screen used representative requantization controls of the same size. [Phase 3 combination result](results/gemma4_26b_a4b/experts/phase3_expert_projection_combinations.json)
+
+| Unchanged targets | KL with L11.E065 | KL with L15.E065 | ΔKL |
+|---|---:|---:|---:|
+| L12.E025 | 0.00165144 | 0.00126498 | −0.00038646 |
+| L13.E090 | 0.00110266 | 0.00108750 | −0.00001516 |
+| L08.E021 | 0.00101149 | 0.00113643 | +0.00012494 |
+| L14.E127 | 0.00127853 | 0.00128725 | +0.00000871 |
+| L08.E021 + L13.E090 | 0.00156677 | 0.00233647 | +0.00076970 |
+| L12.E025 + L14.E127 | 0.00200749 | 0.00185873 | −0.00014877 |
+
+### Attribution and scope
+
+For L12.E025 and L15.E065, all four single-expert comparisons against same-target requantization controls showed a refusal-rate difference of 0 points. With the six-layer ARA background, both remained at 18% and the projections reduced KL by 0.002963 and 0.001706, respectively. Across the 22 screened configurations without ARA, all refusal differences against the representative controls were 0 points. [Single-expert result](results/gemma4_26b_a4b/experts/phase3_expert_projection_attribution.json)
+
+In the pilot, jointly projecting L12.E025 and L15.E065 with six-layer ARA changed refusals from 22% to 21% and increased KL by 0.002076 compared with the matched requantization control. This was one fewer refusal in 100 prompts, below the prespecified five-point threshold. The pilot did not vary the layers within that pair. [Pilot result](results/gemma4_26b_a4b/experts/phase3_expert_projection_pilot.json)
+
+The measurements establish KL sensitivity to the choice of target for the configurations tested. The E065 substitution moved KL in both directions depending on the other targets. The screen only compares alternate layers for E065 in six combinations, and no run compares a general expert-specific layer-selection rule against a fixed rule across the model. A100 and L4 results were evaluated within their respective runs. The saved aggregate scores do not resolve prompt-level changes when refusal rates tie below 100%.

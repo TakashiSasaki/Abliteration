@@ -1,0 +1,11 @@
+{
+  "boot_id": "4ffa8a5d-82cd-4d99-90fd-cf994cfaaeae",
+  "cpuinfo": "\t: AMD EPYC 7B12",
+  "meminfo": [
+    "MemTotal:       53467180 kB",
+    "MemFree:        49724384 kB",
+    "MemAvailable:   51976896 kB"
+  ],
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+}

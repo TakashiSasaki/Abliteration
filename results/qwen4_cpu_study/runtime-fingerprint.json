@@ -1,0 +1,9 @@
+{
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": "CPU(s):                                  8\nModel name:                              AMD EPYC 7B12",
+  "ram": "MemTotal:       53467180 kB",
+  "disk": "overlay        242486079488 35895066624 206574235648  15% /",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cmake": "cmake version 3.31.10",
+  "python": "3.13.18"
+}

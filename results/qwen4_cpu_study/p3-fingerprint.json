@@ -1,0 +1,29 @@
+{
+  "boot_id": "9669fe58-d16b-47b0-abac-40a917b24d2c",
+  "collected_at": "2026-12-07T09:40:56Z",
+  "dependencies": {
+    "hf_xet": "1.8.0",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.4.6"
+  },
+  "gpu": {
+    "available": false,
+    "compute_capability": null,
+    "count": 0,
+    "cuda_version": null,
+    "devices": [],
+    "driver_version": null,
+    "memory_total_mib": null,
+    "name": null
+  },
+  "inputs": {},
+  "python": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "release": "6.6.159+",
+    "system": "Linux",
+    "version": "3.13.18"
+  },
+  "runtime": "runtimes/qwen4-resume-p3-1207",
+  "schema_version": 1
+}

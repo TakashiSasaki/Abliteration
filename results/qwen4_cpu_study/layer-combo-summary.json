@@ -1,0 +1,335 @@
+{
+  "manifest": {
+    "version": 1,
+    "checkpoints": [
+      {
+        "seq": 0,
+        "path": "/content/layer-combo-control/segment-000.tar.gz",
+        "sha256": "2c1167bb7c696d613f73be5f5e59dc10b87262d0beeb70dc6be02acfb8a812e5",
+        "size_bytes": 10838850,
+        "sealed": true
+      },
+      {
+        "seq": 1,
+        "path": "/content/layer-combo-control/segment-001.tar.gz",
+        "sha256": "0a690f1bf0b5c24d667adaed06dfb058ea63cd345ff133a3406d2ad0fb81628d",
+        "size_bytes": 10839679,
+        "sealed": true
+      },
+      {
+        "seq": 2,
+        "path": "/content/layer-combo-control/segment-002.tar.gz",
+        "sha256": "ef945a4571c8a1f6f25d688ffaa0b550c6950a416bdce3701eb4b132238b60dd",
+        "size_bytes": 10839276,
+        "sealed": true
+      },
+      {
+        "seq": 3,
+        "path": "/content/layer-combo-control/segment-003.tar.gz",
+        "sha256": "67ea67c64753f8c1ea9f7a2143b1fe2b6da538600a2fb51a629cb531e9f52d4f",
+        "size_bytes": 10838894,
+        "sealed": true
+      },
+      {
+        "seq": 4,
+        "path": "/content/layer-combo-control/segment-004.tar.gz",
+        "sha256": "44bb45ec54790d0e01701f4cc7cc3592c0762267f23b3ad875ba9b0aca548866",
+        "size_bytes": 10840140,
+        "sealed": true
+      },
+      {
+        "seq": 5,
+        "path": "/content/layer-combo-control/segment-005.tar.gz",
+        "sha256": "dde5e8e8657a1184b0876417125cabcb1d1c0f7a06895d7ced1eb3f98ec57a47",
+        "size_bytes": 10841415,
+        "sealed": true
+      }
+    ]
+  },
+  "results": {
+    "condition-00": [
+      {
+        "case": "000",
+        "kind": "direction",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.14907804142826728,
+        "logits_sha256": "5b9578cdb49e919d3e55895be9ca4317788e932b2d5f3b44fe52a04c431c136b",
+        "elapsed_seconds": 15.525502148999294
+      },
+      {
+        "case": "001",
+        "kind": "direction",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.08930020136213654,
+        "logits_sha256": "db6552171167290190aaa99b6341b0d65b72855d212e06169c2813fb4baf7d12",
+        "elapsed_seconds": 14.928592242999912
+      },
+      {
+        "case": "020",
+        "kind": "direction",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.000526147450402956,
+        "logits_sha256": "6c4b8e39fed7ef37f2683d3f55f302bcb7637cbeaba63cdb24f0a6c2afd33a01",
+        "elapsed_seconds": 15.305099197000345
+      },
+      {
+        "case": "021",
+        "kind": "direction",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.11576823232882369,
+        "logits_sha256": "6b2d0acfd90e3a6dfb4bbc1ee3a40faceaa8776e7619dc9cf19510dd9178b749",
+        "elapsed_seconds": 15.551582176999545
+      }
+    ],
+    "condition-01": [
+      {
+        "case": "000",
+        "kind": "direction",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.003092943067675847,
+        "logits_sha256": "f20b94f679c852415a688f5e02624debe983ddbfa7c154aae2b7e5d85e98bddb",
+        "elapsed_seconds": 16.021316052000657
+      },
+      {
+        "case": "001",
+        "kind": "direction",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.04732377262488447,
+        "logits_sha256": "9bbfda13b84d39818f696c071293b053a7005fd0daab523956e0543922646187",
+        "elapsed_seconds": 15.404582596000182
+      },
+      {
+        "case": "020",
+        "kind": "direction",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.0021572781643136446,
+        "logits_sha256": "e741d79c9332cc9af40b8e9ccd62dfbb772783d0fef1874a808585968352d0d0",
+        "elapsed_seconds": 15.561804746000234
+      },
+      {
+        "case": "021",
+        "kind": "direction",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.005374814195038661,
+        "logits_sha256": "04bfafde38b9642ba70ca92e6a049e4a3cf18e0827b5f4c4a2d18f7bd7737452",
+        "elapsed_seconds": 15.690615432999948
+      }
+    ],
+    "condition-02": [
+      {
+        "case": "000",
+        "kind": "direction",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.30148036024235,
+        "logits_sha256": "50992a31932df7e34ac96046bc7d154b86f9bbadfb90b9a41831e1e3791cb12e",
+        "elapsed_seconds": 16.009175735999634
+      },
+      {
+        "case": "001",
+        "kind": "direction",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.09919852923843504,
+        "logits_sha256": "f1eff0427569a03494e831df08cbf8b11498ccc09151c55cadd351062eebc369",
+        "elapsed_seconds": 15.59948484600045
+      },
+      {
+        "case": "020",
+        "kind": "direction",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.0010271050881220994,
+        "logits_sha256": "95c1be1b3e3c800b88e9b2302f6c96e9cfa5f4563ebada42cdd0f2baf8c51294",
+        "elapsed_seconds": 15.796556204000808
+      },
+      {
+        "case": "021",
+        "kind": "direction",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.038900450378109595,
+        "logits_sha256": "c98449d80361d47826ce8415e7233463e0180d887ac161c64dfa88ba256a439f",
+        "elapsed_seconds": 15.962318290999974
+      }
+    ],
+    "condition-03": [
+      {
+        "case": "000",
+        "kind": "orthogonal",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.006121071760190605,
+        "logits_sha256": "516dd59646f8cf15f79ac46fb3defe11e137a02a8c2cb2c7984651ed8966fd95",
+        "elapsed_seconds": 17.57586549499956
+      },
+      {
+        "case": "001",
+        "kind": "orthogonal",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.004316140186409904,
+        "logits_sha256": "e163bb602f5a9fc9db45f1d0b500b7416abcafcca03bbad709b933f6783561fb",
+        "elapsed_seconds": 19.601054750000003
+      },
+      {
+        "case": "020",
+        "kind": "orthogonal",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.0015751628939665637,
+        "logits_sha256": "f1b7bebb4eb5b611b18577e03f02b7c28aef8482eb8e137cbf6f6a661c03713f",
+        "elapsed_seconds": 15.890691994000008
+      },
+      {
+        "case": "021",
+        "kind": "orthogonal",
+        "layers": [
+          14
+        ],
+        "scale": 1,
+        "kl_nats": 0.11051520301165578,
+        "logits_sha256": "53cc003d1bf4a5dfd92fc4273c0db3249a72c45822bf0253f8e82f27f95e6be7",
+        "elapsed_seconds": 15.263040657000602
+      }
+    ],
+    "condition-04": [
+      {
+        "case": "000",
+        "kind": "orthogonal",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.0010497922661956316,
+        "logits_sha256": "6c2693f09d144656212c00351f04bd0b280c888093631b143923b6c6fca45ec6",
+        "elapsed_seconds": 15.225643716999912
+      },
+      {
+        "case": "001",
+        "kind": "orthogonal",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.00199590992788799,
+        "logits_sha256": "cdb8667db17ceac25057797c3374d24cef12bc60ce6babe8ee96e95ec42dd909",
+        "elapsed_seconds": 15.027325044999998
+      },
+      {
+        "case": "020",
+        "kind": "orthogonal",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.0003662093171581115,
+        "logits_sha256": "c7f8c0a8c1a26dccc2ad1d32d6f3c74d1fcfb476ef4162635b1f73ef1f9c315e",
+        "elapsed_seconds": 15.20441529100026
+      },
+      {
+        "case": "021",
+        "kind": "orthogonal",
+        "layers": [
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.004784321311727611,
+        "logits_sha256": "2261150f1e4fb2d888cafa1cb537e78761a1e527c46bdda5dcd10d4a042e361a",
+        "elapsed_seconds": 15.109102477000306
+      }
+    ],
+    "condition-05": [
+      {
+        "case": "000",
+        "kind": "orthogonal",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.007499610169791502,
+        "logits_sha256": "adfff9e56d96e6da846407065d7341d77c9a46e2cec02090c3ae9c36b70e1155",
+        "elapsed_seconds": 15.227101671000128
+      },
+      {
+        "case": "001",
+        "kind": "orthogonal",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.0008518617937942012,
+        "logits_sha256": "7a262efb426d869bdf3c64f1bb4bec0942f2f577c15555a2bf636d5206963a59",
+        "elapsed_seconds": 14.936983466999664
+      },
+      {
+        "case": "020",
+        "kind": "orthogonal",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.001902065115125949,
+        "logits_sha256": "2ba27f9c653f7d54e7ff4aada9b3f270337732fc28fe6e659fa3a1c52c63b106",
+        "elapsed_seconds": 15.127968968999994
+      },
+      {
+        "case": "021",
+        "kind": "orthogonal",
+        "layers": [
+          14,
+          19
+        ],
+        "scale": 1,
+        "kl_nats": 0.043523271854272044,
+        "logits_sha256": "8ea6ac6c77e319735a68a121dd951e48790f3a7fa5ab822f4512c73ac03bc66f",
+        "elapsed_seconds": 15.21648086300047
+      }
+    ]
+  }
+}
