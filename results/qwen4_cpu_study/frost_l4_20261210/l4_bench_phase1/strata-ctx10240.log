@@ -1,0 +1,24 @@
+[00:50:24] listening on http://127.0.0.1:18997/ (models folder: /root/.local/share/rusting_strata/models)
+[00:50:24] loading /content/frost/cyber/Q4_K_M/Cyber-Frost-35B-Q4_K_M.gguf
+[00:50:24] reading 31952 MB of Cyber-Frost-35B-Q4_K_M.gguf into the page cache in the background
+[00:50:25] cuda device 0: NVIDIA L4, sm_89
+[00:50:25] note: not calibrated on this machine, the defaults are used. Run `rustingstrata calibrate --model /content/frost/cyber/Q4_K_M/Cyber-Frost-35B-Q4_K_M.gguf` once to tune them.
+[00:50:31] GPU memory: 3052 MB for weights and state (KV 200 MB for 10240 tokens, prefill 1154 MB), 10240 of 10240 experts on the GPU in 18600 MB
+[00:50:31] settings: ctx 10240, kv f16, chunk 4096 (default), mtp 0 (flag), short 32 (default), threads 6 (flag), cache-ram 0 MB
+[00:50:31] warm-up: 512 tokens in 0.3 s
+[00:50:31] loaded Cyber-Frost-35B-Q4_K_M
+[00:50:31] request: POST /v1/chat/completions key=open model=Cyber-Frost-35B-Q4_K_M prompt=26 tok stream=true tools=0
+[00:50:31] sampling: temp=0 top_k=0 top_p=1 min_p=0 presence=0 frequency=0 repeat=1/64 dry=0/1.75/2
+[00:50:31] prefill: 129.8 tok/s, 13 tok
+[00:50:32] done: key=open model=Cyber-Frost-35B-Q4_K_M prompt=26 tok (0 cached) -> 2 tok in 0.09 s, decode 22.8 tok/s, prefill 118.2 tok/s, expert hit rate 100.0%, finish=stop
+[00:50:32] request: POST /v1/chat/completions key=open model=Cyber-Frost-35B-Q4_K_M prompt=8198 tok stream=true tools=0
+[00:50:32] sampling: temp=0 top_k=0 top_p=1 min_p=0 presence=0 frequency=0 repeat=1/64 dry=0/1.75/2
+[00:50:33] prefill: 7.2 tok/s, 13 tok
+[00:50:35] prefill: 1080.1 tok/s, 4109 tok
+[00:50:37] done: key=open model=Cyber-Frost-35B-Q4_K_M prompt=8198 tok (0 cached) -> 86 tok in 1.43 s, decode 60.3 tok/s, prefill 2009.9 tok/s, expert hit rate 100.0%, finish=stop
+[00:50:37] request: POST /v1/chat/completions key=open model=Cyber-Frost-35B-Q4_K_M prompt=8198 tok stream=true tools=0
+[00:50:37] sampling: temp=0 top_k=0 top_p=1 min_p=0 presence=0 frequency=0 repeat=1/64 dry=0/1.75/2
+[00:50:37] decode: 49.9 tok/s, 15 tok
+[00:50:39] done: key=open model=Cyber-Frost-35B-Q4_K_M prompt=8198 tok (8193 cached) -> 86 tok in 1.39 s, decode 61.7 tok/s, prefill 112.8 tok/s, expert hit rate 100.0%, finish=stop
+[00:50:39] stopped
+[00:50:39] expert hit rate 100.0% (0 misses), cache swaps 0

@@ -1,0 +1,22 @@
+[00:48:31] listening on http://127.0.0.1:18997/ (models folder: /root/.local/share/rusting_strata/models)
+[00:48:31] loading /content/frost/cyber/Q4_K_M/Cyber-Frost-35B-Q4_K_M.gguf
+[00:48:32] reading 31952 MB of Cyber-Frost-35B-Q4_K_M.gguf into the page cache in the background
+[00:48:32] cuda device 0: NVIDIA L4, sm_89
+[00:48:32] note: not calibrated on this machine, the defaults are used. Run `rustingstrata calibrate --model /content/frost/cyber/Q4_K_M/Cyber-Frost-35B-Q4_K_M.gguf` once to tune them.
+[00:48:38] GPU memory: 3009 MB for weights and state (KV 160 MB for 8192 tokens, prefill 1154 MB), 10240 of 10240 experts on the GPU in 18600 MB
+[00:48:38] settings: ctx 8192, kv f16, chunk 4096 (default), mtp 0 (flag), short 32 (default), threads 6 (flag), cache-ram 0 MB
+[00:48:38] warm-up: 512 tokens in 0.3 s
+[00:48:38] loaded Cyber-Frost-35B-Q4_K_M
+[00:48:38] request: POST /v1/chat/completions key=open model=Cyber-Frost-35B-Q4_K_M prompt=31 tok stream=true tools=0
+[00:48:38] sampling: temp=0 top_k=0 top_p=1 min_p=0 presence=0 frequency=0 repeat=1/64 dry=0/1.75/2
+[00:48:39] prefill: 129.9 tok/s, 13 tok
+[00:48:39] done: key=open model=Cyber-Frost-35B-Q4_K_M prompt=31 tok (0 cached) -> 46 tok in 0.75 s, decode 61.0 tok/s, prefill 122.9 tok/s, expert hit rate 100.0%, finish=stop
+[00:48:39] request: POST /v1/chat/completions key=open model=Cyber-Frost-35B-Q4_K_M prompt=31 tok stream=true tools=0
+[00:48:39] sampling: temp=0 top_k=0 top_p=1 min_p=0 presence=0 frequency=0 repeat=1/64 dry=0/1.75/2
+[00:48:40] done: key=open model=Cyber-Frost-35B-Q4_K_M prompt=31 tok (26 cached) -> 46 tok in 0.72 s, decode 63.5 tok/s, prefill 115.9 tok/s, expert hit rate 100.0%, finish=stop
+[00:48:40] request: POST /v1/chat/completions key=open model=Cyber-Frost-35B-Q4_K_M prompt=31 tok stream=true tools=0
+[00:48:40] sampling: temp=0 top_k=0 top_p=1 min_p=0 presence=0 frequency=0 repeat=1/64 dry=0/1.75/2
+[00:48:41] decode: 53.3 tok/s, 16 tok
+[00:48:41] done: key=open model=Cyber-Frost-35B-Q4_K_M prompt=31 tok (26 cached) -> 46 tok in 0.73 s, decode 63.4 tok/s, prefill 115.0 tok/s, expert hit rate 100.0%, finish=stop
+[00:48:41] stopped
+[00:48:41] expert hit rate 100.0% (0 misses), cache swaps 0

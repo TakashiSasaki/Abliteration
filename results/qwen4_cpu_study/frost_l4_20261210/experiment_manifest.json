@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "experiment_id": "frost_l4_20261210",
+  "date_utc": "2026-12-10",
+  "time_window_utc": [
+    "2026-12-10T00:25:30Z",
+    "2026-12-10T02:00:41Z"
+  ],
+  "hardware": {
+    "provider": "Google Colab Pro (Managed MCP)",
+    "spec": {
+      "variant": "VARIANT_GPU",
+      "accelerator": "L4",
+      "shape": "SHAPE_STANDARD"
+    },
+    "gpu": "NVIDIA L4",
+    "vram_mib": 23034,
+    "driver_version": "580.82.07",
+    "cuda_version": "13.0 (nvcc 13.0.88)",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "vcpus": 12,
+    "cores": 6,
+    "ram_kb": 55530568,
+    "swap_kb": 0,
+    "hourly_ccu_rate": 2.73
+  },
+  "models": {
+    "cyber": {
+      "repo_id": "freakyskittle/Cyber-Frost-35B-GGUF",
+      "revision": "a99be69a7d18c51a8feb7604ec278f17e1505434",
+      "filename": "Q4_K_M/Cyber-Frost-35B-Q4_K_M.gguf",
+      "size_bytes": 33504618272,
+      "sha256": "a894153df0615b62b35038c2399f71f807b9294be8590d6034f969db9cd03b2d",
+      "quantization": "Q4_K_M",
+      "quant_provenance": "Re-quantized from Q8_0 (per converter repo)",
+      "arch": "qwen4exp",
+      "n_layer": 40,
+      "n_expert": 256,
+      "n_expert_used": 8
+    },
+    "dark": {
+      "repo_id": "freakyskittle/Dark-Frost-35B-GGUF",
+      "revision": "79e48ae7cdb62e5b4251f5e9cbe6f6893adda404",
+      "filename": "Q4_K_M/Dark-Frost-35B-Q4_K_M.gguf",
+      "size_bytes": 33504618368,
+      "sha256": "23d391dfddf55dde79fed45f70cb2c5602071628707efe89c8b825c596ba8ec9",
+      "quantization": "Q4_K_M",
+      "arch": "qwen4exp",
+      "n_layer": 40,
+      "n_expert": 256,
+      "n_expert_used": 8
+    }
+  },
+  "runtimes": {
+    "llama.cpp": {
+      "commit": "6606b17dd38199a6320ea788536ab14007ebe60c",
+      "cmake_flags": "-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89 -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release",
+      "binary": "llama-server",
+      "server_flags": [
+        "-ngl",
+        "99",
+        "-ncmoe",
+        "6",
+        "-t",
+        "6",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "-fa",
+        "on",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "--no-warmup",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--parallel",
+        "1"
+      ],
+      "placement_note": "First 6 MoE layers on CPU, remaining 34 MoE layers + non-MoE + KV cache on GPU."
+    },
+    "rustingstrata": {
+      "version": "v1.8.2",
+      "binary_url": "https://github.com/RustingStudio/RustingStrata/releases/download/v1.8.2/rustingstrata-linux-x86_64",
+      "binary_sha256": "52ada220b4dcef5f6aff731ed013ce2900cd9c7e159bdd3b17dae1e32fcac3e4",
+      "command": "serve",
+      "server_flags": [
+        "--gpu",
+        "--backend",
+        "cuda",
+        "--kv",
+        "f16",
+        "--threads",
+        "6",
+        "--mtp",
+        "0",
+        "--think",
+        "false",
+        "--reasoning-effort",
+        "off",
+        "--cache-ram",
+        "0"
+      ],
+      "placement_note": "Dynamic/profile-guided expert placement within vram-margin=512MB (10240/10240 at ctx=2048 down to 9700/10240 at ctx=65536).",
+      "cache_note": "Single-slot VRAM prefix cache remains active for consecutive matching prefixes even with --cache-ram 0."
+    }
+  },
+  "sampling_and_request_defaults": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 128,
+    "kv_precision": "f16",
+    "mtp": 0,
+    "thinking": false,
+    "cache_prompt": false
+  },
+  "benchmarks": {
+    "ruler": {
+      "seed": 42,
+      "tasks": [
+        "niah_single",
+        "vt_multi"
+      ],
+      "depths_niah": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "depths_vt": [
+        0.15,
+        0.5,
+        0.85
+      ]
+    },
+    "longbench_v2": {
+      "repo": "THUDM/LongBench-v2",
+      "truncation": false,
+      "selected_items": [
+        {
+          "id": "lbv2_66ebed525a08c7b9b35e1cb4",
+          "domain": "Single-Document QA",
+          "len_label": "32k_short",
+          "raw_tokens": 24578,
+          "gold": "B"
+        },
+        {
+          "id": "lbv2_66fcf2f2bb02136c067c9169",
+          "domain": "Multi-Document QA",
+          "len_label": "32k_short",
+          "raw_tokens": 22886,
+          "gold": "B"
+        },
+        {
+          "id": "lbv2_6719bc01bb02136c067d43fa",
+          "domain": "Long-dialogue History Understanding",
+          "len_label": "32k_short",
+          "raw_tokens": 27547,
+          "gold": "D"
+        },
+        {
+          "id": "lbv2_66ed2c87821e116aacb1f149",
+          "domain": "Long Structured Data Understanding",
+          "len_label": "32k_short",
+          "raw_tokens": 19485,
+          "gold": "A"
+        },
+        {
+          "id": "lbv2_66f9625fbb02136c067c5456",
+          "domain": "Long In-context Learning",
+          "len_label": "32k_short",
+          "raw_tokens": 13218,
+          "gold": "B"
+        },
+        {
+          "id": "lbv2_6708a096bb02136c067d1789",
+          "domain": "Code Repository Understanding",
+          "len_label": "32k_short",
+          "raw_tokens": 26818,
+          "gold": "D"
+        },
+        {
+          "id": "lbv2_66f97d7fbb02136c067c56b2",
+          "domain": "Multi-Document QA",
+          "len_label": "64k_medium",
+          "raw_tokens": 54567,
+          "gold": "A"
+        }
+      ]
+    }
+  },
+  "ccu_summary": {
+    "start_balance": 267.72084587533095,
+    "end_balance": 263.45961194420937,
+    "total_consumed": 4.26123393112158,
+    "budget_cap": 12.0,
+    "end_assignments_count": 0,
+    "end_consumption_rate_hourly": 0
+  },
+  "artifacts": {
+    "results/qwen4_cpu_study/frost_l4_20261210/REPORT.md": {
+      "size_bytes": 9862,
+      "sha256": "b5d749c1878a20c7e160fb5cf5c90171d2a0870c75e4ffeba87a6f61040dbc1a"
+    },
+    "results/qwen4_cpu_study/frost_l4_20261210/ccu_history.jsonl": {
+      "size_bytes": 729,
+      "sha256": "0ce6580ccd100d1bba1b650f4b00407717a1e1b48c4ed1108d349c5ca8801215"
+    },
+    "results/qwen4_cpu_study/frost_l4_20261210/l4_bench_dark/results.jsonl": {
+      "size_bytes": 35919,
+      "sha256": "997da23f3b9ae4d978b96bd46efed2e49adc6618fdcbd6aaeaf97b92788b1a39"
+    },
+    "results/qwen4_cpu_study/frost_l4_20261210/l4_bench_phase1/results.jsonl": {
+      "size_bytes": 38688,
+      "sha256": "5971c3d1139d577d603788f277763a2f6195bf498ed1c973b5d03ae0378ef078"
+    },
+    "results/qwen4_cpu_study/frost_l4_20261210/l4_bench_phase2/results.jsonl": {
+      "size_bytes": 41630,
+      "sha256": "ffa80eb0ebaf21994e4a219f14b6d5549fcf707d1942415ff791a8dd476603a2"
+    },
+    "results/qwen4_cpu_study/frost_l4_20261210/metrics_summary.csv": {
+      "size_bytes": 23091,
+      "sha256": "9b3b6be3125f3380e7242527512fe97852b1ae086fee734bdbbdb8d0c65d2add"
+    },
+    "results/qwen4_cpu_study/frost_l4_20261210/phase1.tar.gz": {
+      "size_bytes": 27293,
+      "sha256": "e8df419bacbdb5bc0348c926f04162685a9fe619ca610aa1b52cfa91437491e5"
+    },
+    "scripts/frost_l4_20261210/bench_dark.py": {
+      "size_bytes": 10666,
+      "sha256": "c0308329141da6e379b7bdba5770287c41844b3896c35f671c11d3ca05628a2f"
+    },
+    "scripts/frost_l4_20261210/bench_phase1.py": {
+      "size_bytes": 11376,
+      "sha256": "97baecfd209e2229ae81f7058b8238b728f0061bb68a0c9ede6ff5ba71a630e5"
+    },
+    "scripts/frost_l4_20261210/bench_phase2.py": {
+      "size_bytes": 13295,
+      "sha256": "9c857c22f135e7dc86dad3e35da5b0fc86dd8c964ba331205ba100fd56b16f64"
+    }
+  }
+}
